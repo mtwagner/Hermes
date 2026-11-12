@@ -258,7 +258,7 @@ static const CGFloat PANEL_BORDER_WIDTH = 3.0;
     if ([s isEqual:[self playingStation]]) {
       static NSImage *playingImage;
       if (playingImage == nil) {
-        playingImage = [[NSImage imageNamed:@"volume_up"] copy];
+        playingImage = [[NSImage imageWithSystemSymbolName:@"speaker.wave.3.fill" accessibilityDescription:@"Playing"] copy];
         [playingImage setTemplate:YES];
       }
       return playingImage;
@@ -567,7 +567,7 @@ static const CGFloat PANEL_BORDER_WIDTH = 3.0;
   [alert addButtonWithTitle:@"Cancel"];
   [alert addButtonWithTitle:@"Delete"];
   alert.alertStyle = NSAlertStyleWarning;
-  alert.icon = [NSImage imageNamed:@"error_icon"];
+  alert.icon = [NSImage imageNamed:NSImageNameCaution];
 
   [alert beginSheetModalForWindow:[HMSAppDelegate window] completionHandler:^(NSModalResponse returnCode) {
     if (returnCode != NSAlertSecondButtonReturn) // Delete (non-default)

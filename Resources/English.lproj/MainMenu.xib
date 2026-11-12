@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="25098" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="25408" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
     <dependencies>
         <deployment identifier="macosx"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="25098"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="25408"/>
         <capability name="System colors introduced in macOS 10.14" minToolsVersion="10.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -189,23 +189,23 @@
                                 </connections>
                             </menuItem>
                             <menuItem isSeparatorItem="YES" id="878"/>
-                            <menuItem title="Play/Pause" image="playpause" catalog="system" keyEquivalent=" " id="875">
+                            <menuItem title="Play/Pause" image="playpause.fill" catalog="system" keyEquivalent=" " id="875">
                                 <modifierMask key="keyEquivalentModifierMask"/>
                                 <connections>
                                     <action selector="playpause:" target="835" id="882"/>
                                 </connections>
                             </menuItem>
-                            <menuItem title="Like" image="hand.thumbsup" catalog="system" keyEquivalent="l" id="879">
+                            <menuItem title="Like" image="hand.thumbsup.fill" catalog="system" keyEquivalent="l" id="879">
                                 <connections>
                                     <action selector="like:" target="835" id="884"/>
                                 </connections>
                             </menuItem>
-                            <menuItem title="Dislike" image="hand.thumbsdown" catalog="system" keyEquivalent="d" id="880">
+                            <menuItem title="Dislike" image="hand.thumbsdown.fill" catalog="system" keyEquivalent="d" id="880">
                                 <connections>
                                     <action selector="dislike:" target="835" id="885"/>
                                 </connections>
                             </menuItem>
-                            <menuItem title="Skip to Next Song" image="forward.end.alt" catalog="system" keyEquivalent="e" id="876">
+                            <menuItem title="Skip to Next Song" image="forward.end.alt.fill" catalog="system" keyEquivalent="e" id="876">
                                 <connections>
                                     <action selector="next:" target="835" id="883"/>
                                 </connections>
@@ -221,12 +221,12 @@
                                 </connections>
                             </menuItem>
                             <menuItem isSeparatorItem="YES" id="2402"/>
-                            <menuItem title="Increase Volume" image="speaker.plus" catalog="system" keyEquivalent="" id="2397">
+                            <menuItem title="Increase Volume" image="speaker.plus.fill" catalog="system" keyEquivalent="" id="2397">
                                 <connections>
                                     <action selector="increaseVolume:" target="835" id="2400"/>
                                 </connections>
                             </menuItem>
-                            <menuItem title="Decrease Volume" image="speaker.minus" catalog="system" keyEquivalent="" id="2398">
+                            <menuItem title="Decrease Volume" image="speaker.minus.fill" catalog="system" keyEquivalent="" id="2398">
                                 <connections>
                                     <action selector="decreaseVolume:" target="835" id="2401"/>
                                 </connections>
@@ -574,7 +574,7 @@ MgA3AEkATABRAFMAXQBjAGwAcwB4AIAAlQCXAJkAmwCdAKcArACxALwAvwDBAMMAxQDKANUA3gDmAOkA
                                             </scroller>
                                         </scrollView>
                                         <progressIndicator hidden="YES" wantsLayer="YES" horizontalHuggingPriority="750" verticalHuggingPriority="750" fixedFrame="YES" maxValue="100" bezeled="NO" indeterminate="YES" controlSize="small" style="spinning" translatesAutoresizingMaskIntoConstraints="NO" id="925">
-                                            <rect key="frame" x="17" y="19" width="16" height="16"/>
+                                            <rect key="frame" x="17" y="18" width="16" height="16"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         </progressIndicator>
                                         <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="933">
@@ -589,9 +589,9 @@ MgA3AEkATABRAFMAXQBjAGwAcwB4AIAAlQCXAJkAmwCdAKcArACxALwAvwDBAMMAxQDKANUA3gDmAOkA
                                             </connections>
                                         </button>
                                         <imageView hidden="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="936">
-                                            <rect key="frame" x="206" y="18" width="20" height="20"/>
+                                            <rect key="frame" x="192" y="17" width="20" height="20"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMinY="YES"/>
-                                            <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="error_icon" id="937"/>
+                                            <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="NSCaution" id="937"/>
                                         </imageView>
                                         <searchField wantsLayer="YES" focusRingType="none" verticalHuggingPriority="750" fixedFrame="YES" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Pm4-1k-tOe">
                                             <rect key="frame" x="17" y="239" width="430" height="22"/>
@@ -606,7 +606,7 @@ MgA3AEkATABRAFMAXQBjAGwAcwB4AIAAlQCXAJkAmwCdAKcArACxALwAvwDBAMMAxQDKANUA3gDmAOkA
                                             </connections>
                                         </searchField>
                                         <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="927">
-                                            <rect key="frame" x="228" y="10" width="96" height="32"/>
+                                            <rect key="frame" x="220" y="10" width="96" height="32"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxY="YES"/>
                                             <buttonCell key="cell" type="push" title="Cancel" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="928">
                                                 <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -756,6 +756,7 @@ Gw
         <customObject id="494" userLabel="AppDelegate" customClass="HermesAppDelegate">
             <connections>
                 <outlet property="auth" destination="659" id="669"/>
+                <outlet property="currentAlbum" destination="s4R-sS-0GR" id="mdU-iv-AK0"/>
                 <outlet property="currentArtist" destination="2319" id="2367"/>
                 <outlet property="currentSong" destination="2311" id="2366"/>
                 <outlet property="drawerToggle" destination="1328" id="2234"/>
@@ -919,7 +920,7 @@ Gw
                 <imageView hidden="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1203">
                     <rect key="frame" x="18" y="51" width="26" height="30"/>
                     <autoresizingMask key="autoresizingMask" flexibleMinY="YES"/>
-                    <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyUpOrDown" image="error_icon" id="1217"/>
+                    <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyUpOrDown" image="NSCaution" id="1217"/>
                 </imageView>
                 <textField focusRingType="none" verticalHuggingPriority="750" fixedFrame="YES" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1796">
                     <rect key="frame" x="21" y="172" width="124" height="17"/>
@@ -965,7 +966,7 @@ DQ
                     <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
                 </progressIndicator>
             </subviews>
-            <point key="canvasLocation" x="-1635" y="727"/>
+            <point key="canvasLocation" x="-1397" y="675"/>
         </customView>
         <customView wantsLayer="YES" id="1234" userLabel="Stations View">
             <rect key="frame" x="0.0" y="0.0" width="378" height="233"/>
@@ -1123,7 +1124,7 @@ DQ
                 <imageView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1257">
                     <rect key="frame" x="170" y="202" width="23" height="27"/>
                     <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
-                    <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="error_icon" id="1258"/>
+                    <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="NSCaution" id="1258"/>
                 </imageView>
                 <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1259">
                     <rect key="frame" x="110" y="295" width="142" height="57"/>
@@ -1771,7 +1772,7 @@ DQ
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxX="YES" heightSizable="YES"/>
                                             <clipView key="contentView" drawsBackground="NO" id="L6f-ko-ucI">
                                                 <rect key="frame" x="1" y="1" width="198" height="149"/>
-                                                <autoresizingMask key="autoresizingMask"/>
+                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                 <subviews>
                                                     <outlineView verticalHuggingPriority="750" allowsExpansionToolTips="YES" alternatingRowBackgroundColors="YES" columnReordering="NO" columnResizing="NO" multipleSelection="NO" autosaveColumns="NO" indentationPerLevel="16" outlineTableColumn="1683" id="1679">
                                                         <rect key="frame" x="0.0" y="0.0" width="198" height="149"/>
@@ -1816,7 +1817,7 @@ DQ
                                             <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" heightSizable="YES"/>
                                             <clipView key="contentView" drawsBackground="NO" id="lI6-Kh-VCf">
                                                 <rect key="frame" x="1" y="1" width="198" height="149"/>
-                                                <autoresizingMask key="autoresizingMask"/>
+                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                 <subviews>
                                                     <outlineView verticalHuggingPriority="750" allowsExpansionToolTips="YES" alternatingRowBackgroundColors="YES" columnReordering="NO" columnResizing="NO" multipleSelection="NO" autosaveColumns="NO" indentationPerLevel="16" outlineTableColumn="1692" id="1688">
                                                         <rect key="frame" x="0.0" y="0.0" width="198" height="149"/>
@@ -1906,7 +1907,7 @@ DQ
                                     <rect key="frame" x="10" y="33" width="445" height="224"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
-                                        <scrollView autohidesScrollers="YES" horizontalLineScroll="19" horizontalPageScroll="10" verticalLineScroll="19" verticalPageScroll="10" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1698">
+                                        <scrollView fixedFrame="YES" autohidesScrollers="YES" horizontalLineScroll="19" horizontalPageScroll="10" verticalLineScroll="19" verticalPageScroll="10" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1698">
                                             <rect key="frame" x="17" y="43" width="200" height="153"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxX="YES" heightSizable="YES"/>
                                             <clipView key="contentView" id="ujC-cy-77I">
@@ -1949,12 +1950,12 @@ DQ
                                                 <rect key="frame" x="224" y="17" width="15" height="102"/>
                                                 <autoresizingMask key="autoresizingMask"/>
                                             </scroller>
-                                            <tableHeaderView key="headerView" id="1774">
+                                            <tableHeaderView key="headerView" wantsLayer="YES" id="1774">
                                                 <rect key="frame" x="0.0" y="0.0" width="198" height="17"/>
                                                 <autoresizingMask key="autoresizingMask"/>
                                             </tableHeaderView>
                                         </scrollView>
-                                        <scrollView autohidesScrollers="YES" horizontalLineScroll="19" horizontalPageScroll="10" verticalLineScroll="19" verticalPageScroll="10" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1707">
+                                        <scrollView fixedFrame="YES" autohidesScrollers="YES" horizontalLineScroll="19" horizontalPageScroll="10" verticalLineScroll="19" verticalPageScroll="10" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1707">
                                             <rect key="frame" x="228" y="43" width="200" height="153"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" heightSizable="YES"/>
                                             <clipView key="contentView" id="Z8l-JW-aVQ">
@@ -1997,12 +1998,12 @@ DQ
                                                 <rect key="frame" x="224" y="17" width="15" height="102"/>
                                                 <autoresizingMask key="autoresizingMask"/>
                                             </scroller>
-                                            <tableHeaderView key="headerView" id="1773">
+                                            <tableHeaderView key="headerView" wantsLayer="YES" id="1773">
                                                 <rect key="frame" x="0.0" y="0.0" width="198" height="17"/>
                                                 <autoresizingMask key="autoresizingMask"/>
                                             </tableHeaderView>
                                         </scrollView>
-                                        <textField focusRingType="none" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1716">
+                                        <textField focusRingType="none" verticalHuggingPriority="750" fixedFrame="YES" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1716">
                                             <rect key="frame" x="14" y="204" width="37" height="17"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                             <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Likes" id="1717">
@@ -2011,7 +2012,7 @@ DQ
                                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                             </textFieldCell>
                                         </textField>
-                                        <textField focusRingType="none" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1727">
+                                        <textField focusRingType="none" verticalHuggingPriority="750" fixedFrame="YES" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1727">
                                             <rect key="frame" x="377" y="204" width="54" height="17"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMinY="YES"/>
                                             <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Dislikes" id="1728">
@@ -2020,7 +2021,7 @@ DQ
                                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                             </textFieldCell>
                                         </textField>
-                                        <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="1775">
+                                        <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1775">
                                             <rect key="frame" x="149" y="1" width="146" height="32"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                             <buttonCell key="cell" type="push" title="Remove Selected" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="1776">
@@ -2085,31 +2086,31 @@ DQ
                     </connections>
                 </menuItem>
                 <menuItem isSeparatorItem="YES" id="2314"/>
-                <menuItem title="Play" id="2309">
+                <menuItem title="Play" image="play.fill" catalog="system" id="2309">
                     <modifierMask key="keyEquivalentModifierMask"/>
                     <connections>
                         <action selector="playpause:" target="835" id="2360"/>
                     </connections>
                 </menuItem>
-                <menuItem title="Like" id="2317">
+                <menuItem title="Like" image="hand.thumbsup.fill" catalog="system" id="2317">
                     <modifierMask key="keyEquivalentModifierMask"/>
                     <connections>
                         <action selector="like:" target="835" id="2364"/>
                     </connections>
                 </menuItem>
-                <menuItem title="Dislike" id="2316">
+                <menuItem title="Dislike" image="hand.thumbsdown.fill" catalog="system" id="2316">
                     <modifierMask key="keyEquivalentModifierMask"/>
                     <connections>
                         <action selector="dislike:" target="835" id="2363"/>
                     </connections>
                 </menuItem>
-                <menuItem title="Skip to Next Song" id="2315">
+                <menuItem title="Skip to Next Song" image="forward.end.alt.fill" catalog="system" id="2315">
                     <modifierMask key="keyEquivalentModifierMask"/>
                     <connections>
                         <action selector="next:" target="835" id="2365"/>
                     </connections>
                 </menuItem>
-                <menuItem title="Tired of Song" id="9zq-GI-UJ5">
+                <menuItem title="Tired of Song" image="sleep" catalog="system" id="9zq-GI-UJ5">
                     <modifierMask key="keyEquivalentModifierMask"/>
                     <connections>
                         <action selector="tired:" target="835" id="Z04-Pn-isP"/>
@@ -2123,6 +2124,9 @@ DQ
                     <modifierMask key="keyEquivalentModifierMask"/>
                 </menuItem>
                 <menuItem title="(artist)" enabled="NO" indentationLevel="1" id="2319">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                </menuItem>
+                <menuItem title="(album)" enabled="NO" indentationLevel="1" id="s4R-sS-0GR">
                     <modifierMask key="keyEquivalentModifierMask"/>
                 </menuItem>
                 <menuItem isSeparatorItem="YES" id="2322"/>
@@ -2146,7 +2150,7 @@ DQ
                     </connections>
                 </menuItem>
             </items>
-            <point key="canvasLocation" x="-1636" y="593"/>
+            <point key="canvasLocation" x="-1636" y="592.5"/>
         </menu>
         <numberFormatter formatterBehavior="custom10_4" localizesFormat="NO" numberStyle="decimal" allowsFloats="NO" usesGroupingSeparator="NO" roundingMode="floor" minimumIntegerDigits="1" maximumIntegerDigits="5" id="EFh-JY-3EI" userLabel="Port Formatter">
             <real key="minimum" value="1"/>
@@ -2237,7 +2241,7 @@ DQ
                                                 <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                 <color key="backgroundColor" white="0.33333298560000002" alpha="1" colorSpace="calibratedWhite"/>
                                             </tableHeaderCell>
-                                            <imageCell key="dataCell" refusesFirstResponder="YES" alignment="left" animates="YES" imageScaling="proportionallyDown" image="volume_up" id="RGi-nJ-maL">
+                                            <imageCell key="dataCell" refusesFirstResponder="YES" alignment="left" animates="YES" imageScaling="proportionallyDown" image="speaker.wave.3.fill" catalog="system" id="RGi-nJ-maL">
                                                 <font key="font" metaFont="system"/>
                                             </imageCell>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES"/>
@@ -2311,11 +2315,12 @@ DQ
                     <constraint firstItem="wUE-Cl-Bh0" firstAttribute="top" secondItem="3Vi-fI-sxw" secondAttribute="top" id="xUp-sC-AgD"/>
                 </constraints>
             </view>
-            <point key="canvasLocation" x="354" y="-308"/>
+            <point key="canvasLocation" x="117" y="118"/>
         </window>
     </objects>
     <resources>
         <image name="NSAddTemplate" width="18" height="16"/>
+        <image name="NSCaution" width="32" height="32"/>
         <image name="NSDescendingSortIndicator" width="9" height="9"/>
         <image name="NSFollowLinkFreestandingTemplate" width="19" height="19"/>
         <image name="NSRefreshTemplate" width="17" height="20"/>
@@ -2324,8 +2329,7 @@ DQ
         <image name="NSTouchBarSkipAheadTemplate" width="30" height="15"/>
         <image name="NSUser" width="32" height="32"/>
         <image name="clock.fill" catalog="system" width="15" height="15"/>
-        <image name="error_icon" width="128" height="128"/>
-        <image name="forward.end.alt" catalog="system" width="23" height="12"/>
+        <image name="forward.end.alt.fill" catalog="system" width="25" height="12"/>
         <image name="gear" catalog="system" width="17" height="16"/>
         <image name="hand.thumbsdown" catalog="system" width="15" height="16"/>
         <image name="hand.thumbsdown.fill" catalog="system" width="15" height="15"/>
@@ -2336,14 +2340,13 @@ DQ
         <image name="network" catalog="system" width="15" height="15"/>
         <image name="play.fill" catalog="system" width="12" height="13"/>
         <image name="play.square" catalog="system" width="16" height="14"/>
-        <image name="playpause" catalog="system" width="21" height="12"/>
+        <image name="playpause.fill" catalog="system" width="23" height="12"/>
         <image name="record.circle.fill" catalog="system" width="15" height="15"/>
         <image name="sleep" catalog="system" width="15" height="15"/>
-        <image name="speaker.minus" catalog="system" width="20" height="14"/>
-        <image name="speaker.plus" catalog="system" width="20" height="14"/>
+        <image name="speaker.minus.fill" catalog="system" width="20" height="14"/>
+        <image name="speaker.plus.fill" catalog="system" width="20" height="14"/>
         <image name="speaker.wave.1.fill" catalog="system" width="16" height="14"/>
         <image name="speaker.wave.3.fill" catalog="system" width="22" height="15"/>
         <image name="text.viewfinder" catalog="system" width="17" height="15"/>
-        <image name="volume_up" width="128" height="128"/>
     </resources>
 </document>

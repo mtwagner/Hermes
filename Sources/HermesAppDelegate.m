@@ -639,7 +639,8 @@
     
   } else {
     // Use color application image
-    icon = [NSImage imageNamed:@"pandora"];
+//    icon = [NSImage imageNamed:@"pandora"];
+    icon = [[NSApplication sharedApplication] applicationIconImage];
   }
 
   // Set image size, then set status bar icon
@@ -685,11 +686,15 @@
     currentSong.title = playing.title;
     currentArtist.title = playing.artist;
     currentArtist.hidden = NO;
+    currentAlbum.title = playing.album;
+    currentAlbum.hidden = NO;
     statusItem.button.toolTip = [NSString stringWithFormat:@"Song: %@\nArtist: %@\nAlbum: %@\nStation: %@", playing.title, playing.artist, playing.album, s.name];
   } else {
     nowPlaying.title = @"Now Playing";
     currentSong.title = @"(none)";
     currentArtist.hidden = YES;
+    currentAlbum.title = @"(none)";
+    currentAlbum.hidden = YES;
     statusItem.button.toolTip = nil;
   }
 }
@@ -699,8 +704,10 @@
   BOOL streamIsPlaying = [stream isPlaying];
   if (streamIsPlaying) {
     [playbackState setTitle:@"Pause"];
+    [playbackState setImage:[NSImage imageNamed:NSImageNameTouchBarPauseTemplate]];
   } else {
     [playbackState setTitle:@"Play"];
+    [playbackState setImage:[NSImage imageNamed:NSImageNameTouchBarPlayTemplate]];
   }
   [self updateWindowTitle];
   [self updateStatusItem:nil];

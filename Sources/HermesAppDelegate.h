@@ -44,6 +44,7 @@
   IBOutlet NSMenuItem *nowPlaying;
   IBOutlet NSMenuItem *currentSong;
   IBOutlet NSMenuItem *currentArtist;
+  IBOutlet NSMenuItem *currentAlbum;
   IBOutlet NSMenuItem *playbackState;
 }
 

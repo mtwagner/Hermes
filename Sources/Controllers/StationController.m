@@ -306,7 +306,7 @@
   alert.messageText = @"Cannot delete all seeds from a station";
   alert.informativeText = @"A station must always contain at least one seed.";
   alert.alertStyle = NSAlertStyleWarning;
-  alert.icon = [NSImage imageNamed:@"error_icon"];
+  alert.icon = [NSImage imageNamed:NSImageNameCaution];
   [alert beginSheetModalForWindow:window completionHandler:nil];
 
   [self hideSpinner];

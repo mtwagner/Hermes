@@ -9,6 +9,7 @@
 #import <MediaPlayer/MediaPlayer.h>
 
 #import "AuthController.h"
+#import "LyricsController.h"
 #import "HistoryController.h"
 #import "Integration/Keychain.h"
 #import "PlaybackController.h"
@@ -35,7 +36,7 @@
 @implementation HermesAppDelegate
 
 @synthesize stations, auth, playback, pandora, window, history, station,
-            notifier, scrobbler, networkManager, preferences;
+            notifier, scrobbler, networkManager, preferences, lyrics;
 
 - (id) init {
   if ((self = [super init])) {
@@ -953,7 +954,14 @@
   panel.delegate = nil;
 }
 
-- (void)showLyricsForSong:(Song *) song{
+
+#pragma mark - Lyrics
+- (void)showLyricsForSong:(Song *)song{
+  [self populateLyricsForSong:song];
+  [lyrics showLyricsPanel];
+}
+
+- (void)populateLyricsForSong:(Song *) song{
   NSString *surl =
     [NSString
       stringWithFormat:@"https://lrclib.net/api/get?artist_name=%@&track_name=%@",
@@ -968,76 +976,27 @@
       if (err == nil && object != nil) {
         // Not found or Busy.
         if ([object[@"statusCode"] intValue] == 404 || [object[@"statusCode"] intValue] == 503){
+          [self->lyrics populateLyrics:@"No Lyrics Found" song:song];
           return;
         }
         
-        // Get Artist, Track and Lyrics
-        NSString *artistName = object[@"artistName"];
-        NSString *trackName = object[@"trackName"];
-        NSString *plainLyrics = object[@"plainLyrics"] == [NSNull null] ? nil : object[@"plainLyrics"]; // Can be null in JSON.
-        
-        // Open Text File
-        if (trackName && plainLyrics && artistName) {
-          NSString *fileName = [NSString stringWithFormat: @"  %@ by %@.txt", trackName, artistName];
-          [self createTextFileWithContent:plainLyrics
-                                 fileName:fileName];
-        }
+        // Get Lyrics from returned JSON object. Can be null in JSON.
+        NSString *plainLyrics = object[@"plainLyrics"] == [NSNull null] ? @"No Lyrics" : object[@"plainLyrics"];
+
+        // Open Textview
+        [self->lyrics populateLyrics:plainLyrics song:song];
         return;
       }
     }
-    
+
     NSAlert *alert = [NSAlert alertWithError:err];
     alert.messageText = @"Couldn't open lyrics";
     alert.informativeText = [err localizedDescription];
     [alert beginSheetModalForWindow:[HMSAppDelegate window] completionHandler:nil];
   }];
-
+    
   [conn setHermesProxy];
   [conn start];
 }
-
-- (void)createTextFileWithContent:(NSString *)content fileName:(NSString *)fileName {
-    // Construct temp target file URL
-    NSString *filePath = [NSTemporaryDirectory() stringByAppendingPathComponent:fileName];
-    NSURL *fileURL = [NSURL fileURLWithPath:filePath];
-    
-    // Write content to disk
-    NSError *writeError = nil;
-    BOOL success = [content writeToFile:filePath
-                             atomically:YES
-                               encoding:NSUTF8StringEncoding
-                                  error:&writeError];
-    
-    if (!success) {
-        NSLog(@"Failed to write file: %@", writeError.localizedDescription);
-        return;
-    }
-    
-    // Notify Finder's file coordinator to rebuild the system metadata cache for this file
-    [[NSWorkspace sharedWorkspace] noteFileSystemChanged:filePath];
-  
-    // Locate TextEdit programmatically via its bundle identifier
-    NSURL *appURL = [[NSWorkspace sharedWorkspace] URLForApplicationWithBundleIdentifier:@"com.apple.TextEdit"];
-    if (!appURL) {
-        NSLog(@"Could not locate TextEdit application.");
-        return;
-    }
-    
-    // Initialize an open configuration instance
-    NSWorkspaceOpenConfiguration *configuration = [NSWorkspaceOpenConfiguration configuration];
-    
-    // Trigger the asynchronous non-deprecated workspace call
-    [[NSWorkspace sharedWorkspace] openURLs:@[fileURL]
-                       withApplicationAtURL:appURL
-                              configuration:configuration
-                          completionHandler:^(NSRunningApplication * _Nullable app, NSError * _Nullable error) {
-        if (error) {
-            NSLog(@"Asynchronous open failed: %@", error.localizedDescription);
-        } else {
-            NSLog(@"Successfully opened file with application: %@", app.localizedName);
-        }
-    }];
-}
-
 
 @end

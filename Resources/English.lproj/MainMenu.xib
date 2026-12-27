@@ -390,7 +390,7 @@ MgA3AEkATABRAFMAXQBjAGwAcwB4AIAAlQCXAJkAmwCdAKcArACxALwAvwDBAMMAxQDKANUA3gDmAOkA
             <point key="canvasLocation" x="39" y="-308"/>
         </window>
         <customObject id="420" customClass="NSFontManager"/>
-        <window title="History" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" hidesOnDeactivate="YES" releasedWhenClosed="NO" visibleAtLaunch="NO" frameAutosaveName="History" animationBehavior="default" titlebarAppearsTransparent="YES" id="Hst-Pnl-001" userLabel="History Window" customClass="HermesPanel">
+        <window title="History" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" hidesOnDeactivate="YES" releasedWhenClosed="NO" visibleAtLaunch="NO" frameAutosaveName="History" animationBehavior="default" id="Hst-Pnl-001" userLabel="History Window" customClass="HermesPanel">
             <windowStyleMask key="styleMask" utility="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
             <rect key="contentRect" x="680" y="171" width="289" height="274"/>
@@ -400,11 +400,11 @@ MgA3AEkATABRAFMAXQBjAGwAcwB4AIAAlQCXAJkAmwCdAKcArACxALwAvwDBAMMAxQDKANUA3gDmAOkA
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <button toolTip="Go to selected artist's page on Pandora" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="2195" userLabel="Artist Button">
-                        <rect key="frame" x="30" y="6" width="21" height="20"/>
+                        <rect key="frame" x="35" y="5" width="23" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                        <buttonCell key="cell" type="square" title="Gradient Button" bezelStyle="shadowlessSquare" image="NSUser" imagePosition="only" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="2196">
+                        <buttonCell key="cell" type="bevel" title="Gradient Button" bezelStyle="regularSquare" image="NSUser" imagePosition="only" alignment="center" controlSize="small" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="2196">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                            <font key="font" metaFont="system"/>
+                            <font key="font" metaFont="smallSystem"/>
                         </buttonCell>
                         <connections>
                             <action selector="gotoArtist:" target="1331" id="2209"/>
@@ -412,11 +412,11 @@ MgA3AEkATABRAFMAXQBjAGwAcwB4AIAAlQCXAJkAmwCdAKcArACxALwAvwDBAMMAxQDKANUA3gDmAOkA
                         </connections>
                     </button>
                     <button toolTip="Go to selected song's page on Pandora" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="2204" userLabel="Song Button">
-                        <rect key="frame" x="8" y="6" width="21" height="20"/>
+                        <rect key="frame" x="8" y="5" width="23" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                        <buttonCell key="cell" type="square" title="Gradient Button" bezelStyle="shadowlessSquare" image="music.note" catalog="system" imagePosition="only" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="2205">
+                        <buttonCell key="cell" type="bevel" title="Gradient Button" bezelStyle="regularSquare" image="music.note" catalog="system" imagePosition="only" alignment="center" controlSize="small" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="2205">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                            <font key="font" metaFont="system"/>
+                            <font key="font" metaFont="smallSystem"/>
                         </buttonCell>
                         <connections>
                             <action selector="gotoSong:" target="1331" id="2208"/>
@@ -424,11 +424,11 @@ MgA3AEkATABRAFMAXQBjAGwAcwB4AIAAlQCXAJkAmwCdAKcArACxALwAvwDBAMMAxQDKANUA3gDmAOkA
                         </connections>
                     </button>
                     <button toolTip="Go to selected album's page on Pandora" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="2197" userLabel="Album Button">
-                        <rect key="frame" x="52" y="6" width="21" height="20"/>
+                        <rect key="frame" x="62" y="5" width="23" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                        <buttonCell key="cell" type="square" title="Gradient Button" bezelStyle="shadowlessSquare" image="record.circle.fill" catalog="system" imagePosition="only" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="2198">
+                        <buttonCell key="cell" type="bevel" title="Gradient Button" bezelStyle="regularSquare" image="record.circle.fill" catalog="system" imagePosition="only" alignment="center" controlSize="small" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="2198">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                            <font key="font" metaFont="system"/>
+                            <font key="font" metaFont="smallSystem"/>
                         </buttonCell>
                         <connections>
                             <action selector="gotoAlbum:" target="1331" id="2210"/>
@@ -436,11 +436,11 @@ MgA3AEkATABRAFMAXQBjAGwAcwB4AIAAlQCXAJkAmwCdAKcArACxALwAvwDBAMMAxQDKANUA3gDmAOkA
                         </connections>
                     </button>
                     <button toolTip="View selected song's lyrics" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="2265" userLabel="Lyrics Button">
-                        <rect key="frame" x="74" y="6" width="21" height="20"/>
+                        <rect key="frame" x="89" y="5" width="23" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                        <buttonCell key="cell" type="square" title="Gradient Button" bezelStyle="shadowlessSquare" image="text.viewfinder" catalog="system" imagePosition="only" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="2266">
+                        <buttonCell key="cell" type="bevel" title="Gradient Button" bezelStyle="regularSquare" image="text.viewfinder" catalog="system" imagePosition="only" alignment="center" controlSize="small" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="2266">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                            <font key="font" metaFont="system"/>
+                            <font key="font" metaFont="smallSystem"/>
                         </buttonCell>
                         <connections>
                             <action selector="showLyrics:" target="1331" id="2270"/>
@@ -448,9 +448,9 @@ MgA3AEkATABRAFMAXQBjAGwAcwB4AIAAlQCXAJkAmwCdAKcArACxALwAvwDBAMMAxQDKANUA3gDmAOkA
                         </connections>
                     </button>
                     <button toolTip="Dislike selected song" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="2199" userLabel="Dislike Button">
-                        <rect key="frame" x="262" y="6" width="21" height="20"/>
+                        <rect key="frame" x="259" y="5" width="23" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxY="YES"/>
-                        <buttonCell key="cell" type="square" title="Gradient Button" bezelStyle="shadowlessSquare" image="hand.thumbsdown" catalog="system" imagePosition="only" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="2200">
+                        <buttonCell key="cell" type="bevel" title="Gradient Button" bezelStyle="regularSquare" image="hand.thumbsdown" catalog="system" imagePosition="only" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="2200">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                             <font key="font" metaFont="system"/>
                         </buttonCell>
@@ -460,9 +460,9 @@ MgA3AEkATABRAFMAXQBjAGwAcwB4AIAAlQCXAJkAmwCdAKcArACxALwAvwDBAMMAxQDKANUA3gDmAOkA
                         </connections>
                     </button>
                     <button toolTip="Like selected song" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="2201" userLabel="Like Button">
-                        <rect key="frame" x="240" y="6" width="21" height="20"/>
+                        <rect key="frame" x="232" y="5" width="23" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxY="YES"/>
-                        <buttonCell key="cell" type="square" title="Gradient Button" bezelStyle="shadowlessSquare" image="hand.thumbsup" catalog="system" imagePosition="only" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="2202">
+                        <buttonCell key="cell" type="bevel" title="Gradient Button" bezelStyle="regularSquare" image="hand.thumbsup" catalog="system" imagePosition="only" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="2202">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                             <font key="font" metaFont="system"/>
                         </buttonCell>
@@ -472,14 +472,14 @@ MgA3AEkATABRAFMAXQBjAGwAcwB4AIAAlQCXAJkAmwCdAKcArACxALwAvwDBAMMAxQDKANUA3gDmAOkA
                         </connections>
                     </button>
                     <scrollView fixedFrame="YES" autohidesScrollers="YES" horizontalLineScroll="19" horizontalPageScroll="10" verticalLineScroll="20" verticalPageScroll="20" hasHorizontalScroller="NO" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2160">
-                        <rect key="frame" x="0.0" y="31" width="290" height="245"/>
+                        <rect key="frame" x="0.0" y="30" width="290" height="246"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <clipView key="contentView" id="5Gd-m0-JbG">
-                            <rect key="frame" x="1" y="1" width="288" height="243"/>
+                            <rect key="frame" x="1" y="1" width="288" height="244"/>
                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                             <subviews>
                                 <collectionView maxNumberOfRows="26" maxNumberOfColumns="1" selectable="YES" id="2161" customClass="HistoryCollectionView">
-                                    <rect key="frame" x="0.0" y="0.0" width="288" height="243"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="288" height="244"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <color key="primaryBackgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
                                     <color key="secondaryBackgroundColor" name="controlAlternatingRowColor" catalog="System" colorSpace="catalog"/>
@@ -497,17 +497,17 @@ MgA3AEkATABRAFMAXQBjAGwAcwB4AIAAlQCXAJkAmwCdAKcArACxALwAvwDBAMMAxQDKANUA3gDmAOkA
                             <autoresizingMask key="autoresizingMask"/>
                         </scroller>
                         <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" doubleValue="1" horizontal="NO" id="2163">
-                            <rect key="frame" x="259" y="1" width="17" height="243"/>
+                            <rect key="frame" x="272" y="1" width="17" height="243"/>
                             <autoresizingMask key="autoresizingMask"/>
                         </scroller>
                     </scrollView>
                     <progressIndicator hidden="YES" wantsLayer="YES" horizontalHuggingPriority="750" verticalHuggingPriority="750" maxValue="100" bezeled="NO" indeterminate="YES" controlSize="small" style="spinning" id="2268">
-                        <rect key="frame" x="216" y="8" width="16" height="16"/>
+                        <rect key="frame" x="208" y="8" width="16" height="16"/>
                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxY="YES"/>
                     </progressIndicator>
                 </subviews>
             </view>
-            <point key="canvasLocation" x="-296" y="-308"/>
+            <point key="canvasLocation" x="-476" y="-190"/>
         </window>
         <window title="New Station" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" visibleAtLaunch="NO" animationBehavior="default" id="902">
             <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
@@ -766,6 +766,7 @@ Gw
                 <outlet property="history" destination="1331" id="1507"/>
                 <outlet property="loadingIcon" destination="1231" id="1233"/>
                 <outlet property="loadingView" destination="1230" id="1232"/>
+                <outlet property="lyrics" destination="Cli-Sx-gDr" id="n66-zj-paV"/>
                 <outlet property="networkManager" destination="2136" id="2272"/>
                 <outlet property="newStationSheet" destination="902" id="919"/>
                 <outlet property="notifier" destination="1980" id="1981"/>
@@ -843,6 +844,13 @@ Gw
                 <outlet property="statusItemShowColorIcon" destination="sIX-RA-vSL" id="3aM-50-A3G"/>
                 <outlet property="toolbar" destination="1535" id="1611"/>
                 <outlet property="window" destination="1112" id="2334"/>
+            </connections>
+        </customObject>
+        <customObject id="Cli-Sx-gDr" customClass="LyricsController">
+            <connections>
+                <outlet property="lyrics" destination="M9a-J6-qEC" id="Qzo-EW-GR5"/>
+                <outlet property="lyricsPanel" destination="uUV-rF-YAd" id="mWt-Y4-b0s"/>
+                <outlet property="shareToolbarItem" destination="FUu-mo-czA" id="6qE-TQ-w28"/>
             </connections>
         </customObject>
         <customObject id="1331" userLabel="HistoryController" customClass="HistoryController">
@@ -1020,7 +1028,7 @@ DQ
                     </connections>
                 </slider>
                 <imageView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1159">
-                    <rect key="frame" x="202" y="7" width="20" height="16"/>
+                    <rect key="frame" x="202" y="8" width="21" height="16"/>
                     <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxY="YES"/>
                     <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="speaker.wave.3.fill" catalog="system" id="1185"/>
                 </imageView>
@@ -1070,7 +1078,7 @@ DQ
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                 </progressIndicator>
                 <button hidden="YES" toolTip="View song on Pandora" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1171">
-                    <rect key="frame" x="207" y="274" width="13" height="19"/>
+                    <rect key="frame" x="207" y="275" width="13" height="18"/>
                     <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="roundRect" bezelStyle="roundedRect" image="NSFollowLinkFreestandingTemplate" imagePosition="overlaps" alignment="center" state="on" imageScaling="proportionallyDown" inset="2" id="1176">
                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -1081,7 +1089,7 @@ DQ
                     </connections>
                 </button>
                 <button hidden="YES" toolTip="View artist on Pandora" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1169">
-                    <rect key="frame" x="207" y="258" width="13" height="19"/>
+                    <rect key="frame" x="207" y="259" width="13" height="18"/>
                     <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="roundRect" bezelStyle="roundedRect" image="NSFollowLinkFreestandingTemplate" imagePosition="overlaps" alignment="center" state="on" imageScaling="proportionallyDown" inset="2" id="1178">
                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -1092,7 +1100,7 @@ DQ
                     </connections>
                 </button>
                 <button hidden="YES" toolTip="View album on Pandora" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1168">
-                    <rect key="frame" x="207" y="242" width="13" height="19"/>
+                    <rect key="frame" x="207" y="243" width="13" height="18"/>
                     <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="roundRect" bezelStyle="roundedRect" image="NSFollowLinkFreestandingTemplate" imagePosition="overlaps" alignment="center" state="on" imageScaling="proportionallyDown" inset="2" id="1179">
                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -1208,7 +1216,7 @@ DQ
             <connections>
                 <binding destination="1440" name="toolTip" keyPath="representedObject.playDateString" id="feO-zW-iF2"/>
             </connections>
-            <point key="canvasLocation" x="706.5" y="-121"/>
+            <point key="canvasLocation" x="48" y="-372"/>
         </view>
         <arrayController objectClassName="Song" selectsInsertedObjects="NO" avoidsEmptySelection="NO" id="1444" userLabel="History Items">
             <classReference key="objectClass" className="Song"/>
@@ -1772,7 +1780,7 @@ DQ
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxX="YES" heightSizable="YES"/>
                                             <clipView key="contentView" drawsBackground="NO" id="L6f-ko-ucI">
                                                 <rect key="frame" x="1" y="1" width="198" height="149"/>
-                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                <autoresizingMask key="autoresizingMask"/>
                                                 <subviews>
                                                     <outlineView verticalHuggingPriority="750" allowsExpansionToolTips="YES" alternatingRowBackgroundColors="YES" columnReordering="NO" columnResizing="NO" multipleSelection="NO" autosaveColumns="NO" indentationPerLevel="16" outlineTableColumn="1683" id="1679">
                                                         <rect key="frame" x="0.0" y="0.0" width="198" height="149"/>
@@ -1817,7 +1825,7 @@ DQ
                                             <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" heightSizable="YES"/>
                                             <clipView key="contentView" drawsBackground="NO" id="lI6-Kh-VCf">
                                                 <rect key="frame" x="1" y="1" width="198" height="149"/>
-                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                <autoresizingMask key="autoresizingMask"/>
                                                 <subviews>
                                                     <outlineView verticalHuggingPriority="750" allowsExpansionToolTips="YES" alternatingRowBackgroundColors="YES" columnReordering="NO" columnResizing="NO" multipleSelection="NO" autosaveColumns="NO" indentationPerLevel="16" outlineTableColumn="1692" id="1688">
                                                         <rect key="frame" x="0.0" y="0.0" width="198" height="149"/>
@@ -2165,9 +2173,9 @@ DQ
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <button toolTip="Refresh station list" id="6OB-nU-TRV">
-                        <rect key="frame" x="263" y="6" width="20" height="20"/>
+                        <rect key="frame" x="259" y="5" width="23" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxY="YES"/>
-                        <buttonCell key="cell" type="square" title="Refresh Stations" bezelStyle="shadowlessSquare" image="NSRefreshTemplate" imagePosition="only" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="753-uW-K0v">
+                        <buttonCell key="cell" type="bevel" title="Refresh Stations" bezelStyle="regularSquare" image="NSRefreshTemplate" imagePosition="only" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="753-uW-K0v">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                             <font key="font" metaFont="system"/>
                         </buttonCell>
@@ -2176,33 +2184,33 @@ DQ
                         </connections>
                     </button>
                     <button toolTip="Edit selected station" id="wUE-Cl-Bh0">
-                        <rect key="frame" x="82" y="6" width="31" height="20"/>
+                        <rect key="frame" x="89" y="5" width="38" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                        <buttonCell key="cell" type="square" title="Edit" bezelStyle="shadowlessSquare" alignment="center" controlSize="small" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="rcN-Lh-Aex">
+                        <buttonCell key="cell" type="bevel" title="Edit" alternateTitle="Edit Station" bezelStyle="regularSquare" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="rcN-Lh-Aex">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                            <font key="font" metaFont="smallSystem"/>
+                            <font key="font" metaFont="system" size="11"/>
                         </buttonCell>
                         <connections>
                             <action selector="editSelected:" target="537" id="Qu5-Mo-vrs"/>
                         </connections>
                     </button>
                     <button toolTip="Delete selected station" id="una-jL-q88">
-                        <rect key="frame" x="60" y="6" width="21" height="20"/>
+                        <rect key="frame" x="62" y="5" width="23" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                        <buttonCell key="cell" type="square" title="Remove Station" bezelStyle="shadowlessSquare" image="NSRemoveTemplate" imagePosition="only" alignment="center" controlSize="small" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="wak-OO-FSy">
+                        <buttonCell key="cell" type="bevel" title="Remove Station" bezelStyle="regularSquare" image="NSRemoveTemplate" imagePosition="only" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="wak-OO-FSy">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                            <font key="font" metaFont="smallSystem"/>
+                            <font key="font" metaFont="system"/>
                         </buttonCell>
                         <connections>
                             <action selector="deleteSelected:" target="537" id="3tH-HD-Bvd"/>
                         </connections>
                     </button>
                     <button toolTip="Play selected station" id="q53-RA-Ty6">
-                        <rect key="frame" x="8" y="6" width="21" height="20"/>
+                        <rect key="frame" x="8" y="5" width="23" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                        <buttonCell key="cell" type="square" title="Play Station" bezelStyle="shadowlessSquare" image="play.fill" catalog="system" imagePosition="only" alignment="center" controlSize="small" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="9Vd-gq-KjJ">
+                        <buttonCell key="cell" type="bevel" title="Play Station" bezelStyle="regularSquare" image="play.fill" catalog="system" imagePosition="only" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="9Vd-gq-KjJ">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                            <font key="font" metaFont="smallSystem"/>
+                            <font key="font" metaFont="system" size="10"/>
                             <string key="keyEquivalent" base64-UTF8="YES">
 DQ
 </string>
@@ -2212,11 +2220,11 @@ DQ
                         </connections>
                     </button>
                     <button toolTip="Add a new station" id="3Vi-fI-sxw">
-                        <rect key="frame" x="39" y="6" width="20" height="20"/>
+                        <rect key="frame" x="35" y="5" width="23" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                        <buttonCell key="cell" type="square" title="Add Station" bezelStyle="shadowlessSquare" image="NSAddTemplate" imagePosition="only" alignment="center" controlSize="small" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="n9X-Q9-XTa">
+                        <buttonCell key="cell" type="bevel" title="Add Station" bezelStyle="regularSquare" image="NSAddTemplate" imagePosition="only" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="n9X-Q9-XTa">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                            <font key="font" metaFont="smallSystem"/>
+                            <font key="font" metaFont="system"/>
                         </buttonCell>
                         <connections>
                             <action selector="addStation:" target="537" id="Rse-x9-nqV"/>
@@ -2281,8 +2289,8 @@ DQ
                             <autoresizingMask key="autoresizingMask"/>
                         </scroller>
                     </scrollView>
-                    <progressIndicator hidden="YES" wantsLayer="YES" horizontalHuggingPriority="750" verticalHuggingPriority="750" maxValue="100" bezeled="NO" indeterminate="YES" controlSize="small" style="spinning" id="3pn-BM-2pQ">
-                        <rect key="frame" x="240" y="8" width="16" height="16"/>
+                    <progressIndicator hidden="YES" wantsLayer="YES" horizontalHuggingPriority="750" verticalHuggingPriority="750" ambiguous="YES" maxValue="100" bezeled="NO" indeterminate="YES" controlSize="small" style="spinning" id="3pn-BM-2pQ">
+                        <rect key="frame" x="235" y="9" width="16" height="16"/>
                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxY="YES"/>
                     </progressIndicator>
                     <segmentedControl verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Ah5-Up-hPr">
@@ -2315,7 +2323,84 @@ DQ
                     <constraint firstItem="wUE-Cl-Bh0" firstAttribute="top" secondItem="3Vi-fI-sxw" secondAttribute="top" id="xUp-sC-AgD"/>
                 </constraints>
             </view>
-            <point key="canvasLocation" x="117" y="118"/>
+            <point key="canvasLocation" x="-477" y="-504"/>
+        </window>
+        <window title="Lyrics" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" hidesOnDeactivate="YES" releasedWhenClosed="NO" frameAutosaveName="" animationBehavior="default" titlebarAppearsTransparent="YES" toolbarStyle="unified" id="uUV-rF-YAd" userLabel="Lyrics Window" customClass="HermesPanel">
+            <windowStyleMask key="styleMask" titled="YES" closable="YES" resizable="YES" utility="YES"/>
+            <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
+            <rect key="contentRect" x="403" y="304" width="480" height="294"/>
+            <rect key="screenRect" x="0.0" y="0.0" width="3440" height="1410"/>
+            <view key="contentView" id="xCT-b6-zGU" userLabel="Lyrics Panel">
+                <rect key="frame" x="0.0" y="0.0" width="480" height="294"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <scrollView fixedFrame="YES" horizontalLineScroll="10" horizontalPageScroll="10" verticalLineScroll="10" verticalPageScroll="10" hasHorizontalScroller="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MDj-dc-eML">
+                        <rect key="frame" x="0.0" y="-1" width="480" height="296"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <clipView key="contentView" drawsBackground="NO" id="PBr-Xb-ymp">
+                            <rect key="frame" x="1" y="1" width="478" height="294"/>
+                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                            <subviews>
+                                <textView editable="NO" importsGraphics="NO" verticallyResizable="YES" findStyle="bar" spellingCorrection="YES" smartInsertDelete="YES" id="M9a-J6-qEC">
+                                    <rect key="frame" x="0.0" y="0.0" width="478" height="294"/>
+                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxX="YES" heightSizable="YES" flexibleMaxY="YES"/>
+                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                    <size key="minSize" width="478" height="294"/>
+                                    <size key="maxSize" width="508" height="10000000"/>
+                                    <attributedString key="textStorage">
+                                        <fragment content=" ">
+                                            <attributes>
+                                                <color key="NSColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                                <font key="NSFont" size="14" name="Helvetica"/>
+                                                <paragraphStyle key="NSParagraphStyle" alignment="center" lineBreakMode="wordWrapping" baseWritingDirection="natural" lineHeightMultiple="1.25" tighteningFactorForTruncation="0.0"/>
+                                            </attributes>
+                                        </fragment>
+                                    </attributedString>
+                                    <userDefinedRuntimeAttributes>
+                                        <userDefinedRuntimeAttribute type="boolean" keyPath="horizontallyResizable" value="NO"/>
+                                        <userDefinedRuntimeAttribute type="boolean" keyPath="verticallyResizable" value="YES"/>
+                                        <userDefinedRuntimeAttribute type="size" keyPath="textContainerInset">
+                                            <size key="value" width="0.0" height="4"/>
+                                        </userDefinedRuntimeAttribute>
+                                    </userDefinedRuntimeAttributes>
+                                </textView>
+                            </subviews>
+                        </clipView>
+                        <scroller key="horizontalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="WBv-jb-vYe">
+                            <rect key="frame" x="-100" y="-100" width="240" height="17"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                        </scroller>
+                        <scroller key="verticalScroller" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="1zD-0R-qdv">
+                            <rect key="frame" x="462" y="1" width="17" height="294"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                        </scroller>
+                    </scrollView>
+                </subviews>
+            </view>
+            <toolbar key="toolbar" implicitIdentifier="DBCA9B03-528E-4490-B1FC-7E728202456B" autosavesConfiguration="NO" showsBaselineSeparator="NO" displayMode="iconAndLabel" sizeMode="regular" id="8Oa-3G-Z5U">
+                <allowedToolbarItems>
+                    <toolbarItem implicitItemIdentifier="BB03FAC0-3F9B-4169-8975-58C440899BD8" label="Save Lyrics" paletteLabel="Save Lyrics" tag="-1" image="arrow.down.document" catalog="system" bordered="YES" id="0OI-QR-Ek0">
+                        <size key="minSize" width="30" height="24"/>
+                        <size key="maxSize" width="30" height="24"/>
+                        <connections>
+                            <action selector="saveLyrics:" target="Cli-Sx-gDr" id="REi-h2-kvj"/>
+                        </connections>
+                    </toolbarItem>
+                    <toolbarItem implicitItemIdentifier="3D80C44A-FE9E-48CE-A863-F92C144F0CE6" label="Share Lyrics" paletteLabel="Share Lyrics" tag="-1" image="square.and.arrow.up" catalog="system" bordered="YES" id="FUu-mo-czA" customClass="NSSharingServicePickerToolbarItem">
+                        <size key="minSize" width="31" height="24"/>
+                        <size key="maxSize" width="31" height="24"/>
+                    </toolbarItem>
+                    <toolbarItem implicitItemIdentifier="NSToolbarSpaceItem" id="eQj-eC-jhR"/>
+                    <toolbarItem implicitItemIdentifier="NSToolbarFlexibleSpaceItem" id="a86-vW-s0a"/>
+                </allowedToolbarItems>
+                <defaultToolbarItems>
+                    <toolbarItem reference="a86-vW-s0a"/>
+                    <toolbarItem reference="FUu-mo-czA"/>
+                    <toolbarItem reference="0OI-QR-Ek0"/>
+                </defaultToolbarItems>
+            </toolbar>
+            <point key="canvasLocation" x="-381" y="188"/>
         </window>
     </objects>
     <resources>
@@ -2328,6 +2413,7 @@ DQ
         <image name="NSTouchBarPlayPauseTemplate" width="28" height="15"/>
         <image name="NSTouchBarSkipAheadTemplate" width="30" height="15"/>
         <image name="NSUser" width="32" height="32"/>
+        <image name="arrow.down.document" catalog="system" width="15" height="16"/>
         <image name="clock.fill" catalog="system" width="15" height="15"/>
         <image name="forward.end.alt.fill" catalog="system" width="25" height="12"/>
         <image name="gear" catalog="system" width="17" height="16"/>
@@ -2347,6 +2433,7 @@ DQ
         <image name="speaker.plus.fill" catalog="system" width="20" height="14"/>
         <image name="speaker.wave.1.fill" catalog="system" width="16" height="14"/>
         <image name="speaker.wave.3.fill" catalog="system" width="22" height="15"/>
+        <image name="square.and.arrow.up" catalog="system" width="16" height="18"/>
         <image name="text.viewfinder" catalog="system" width="17" height="15"/>
     </resources>
 </document>

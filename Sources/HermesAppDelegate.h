@@ -11,6 +11,7 @@
 @class AuthController;
 @class PlaybackController;
 @class HistoryController;
+@class LyricsController;
 @class StationController;
 @class PandoraRequest;
 @class Notifier;
@@ -46,10 +47,12 @@
   IBOutlet NSMenuItem *currentArtist;
   IBOutlet NSMenuItem *currentAlbum;
   IBOutlet NSMenuItem *playbackState;
+  
 }
 
 @property (readonly) Pandora *pandora;
 @property (readonly) IBOutlet NSWindow *window;
+@property (readonly) IBOutlet LyricsController *lyrics;
 @property (readonly) IBOutlet StationsController *stations;
 @property (readonly) IBOutlet HistoryController *history;
 @property (readonly) IBOutlet AuthController *auth;
@@ -64,6 +67,7 @@
 - (void) closeNewStationSheet;
 - (void) showNewStationSheet;
 - (void) showLyricsForSong:(Song *) song;
+- (void) populateLyricsForSong:(Song *) song;
 - (void) saveUsername: (NSString*) username password: (NSString*) password;
 - (void) setCurrentView: (NSView*) view;
 - (void) showLoader;

@@ -408,6 +408,7 @@ BOOL playOnStart = YES;
   }
 
   [[HMSAppDelegate history] addSong:song];
+  [HMSAppDelegate populateLyricsForSong:song];
   [self hideSpinner];
 }
 

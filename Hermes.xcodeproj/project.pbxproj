@@ -28,7 +28,9 @@
 		97539FAD158442A500D1E65C /* URLConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = 97539FAC158442A500D1E65C /* URLConnection.m */; };
 		B2A26AEF1AE39E9B00ADD460 /* MusicProgressSliderCell.m in Sources */ = {isa = PBXBuildFile; fileRef = B2A26AEE1AE39E9B00ADD460 /* MusicProgressSliderCell.m */; };
 		C0D3A0012F00000000000001 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0D3A0012F00000000000002 /* UserNotifications.framework */; };
+		C553A23030C346C3004118FB /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C553A22F30C346C3004118FB /* UniformTypeIdentifiers.framework */; };
 		C56B2ACB309245D900F47D0C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C56B2ACA309245D900F47D0C /* Assets.xcassets */; };
+		C595D4C230A7A23E00839F39 /* LyricsController.m in Sources */ = {isa = PBXBuildFile; fileRef = C595D4C130A7A23E00839F39 /* LyricsController.m */; };
 		E1200AA11CF2A4CC000D3215 /* LabelHoverShowField.m in Sources */ = {isa = PBXBuildFile; fileRef = E1200AA01CF2A4CC000D3215 /* LabelHoverShowField.m */; };
 		E1200AA41CF2B015000D3215 /* LabelHoverShowFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = E1200AA31CF2B015000D3215 /* LabelHoverShowFieldCell.m */; };
 		E124109A18EBAF6F007AF091 /* HermesApp.m in Sources */ = {isa = PBXBuildFile; fileRef = E124109918EBAF6F007AF091 /* HermesApp.m */; };
@@ -136,7 +138,10 @@
 		B2A26AED1AE39E9B00ADD460 /* MusicProgressSliderCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MusicProgressSliderCell.h; path = Views/MusicProgressSliderCell.h; sourceTree = "<group>"; };
 		B2A26AEE1AE39E9B00ADD460 /* MusicProgressSliderCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = MusicProgressSliderCell.m; path = Views/MusicProgressSliderCell.m; sourceTree = "<group>"; };
 		C0D3A0012F00000000000002 /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
+		C553A22F30C346C3004118FB /* UniformTypeIdentifiers.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UniformTypeIdentifiers.framework; path = System/Library/Frameworks/UniformTypeIdentifiers.framework; sourceTree = SDKROOT; };
 		C56B2ACA309245D900F47D0C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C595D4C030A7A09A00839F39 /* LyricsController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LyricsController.h; sourceTree = "<group>"; };
+		C595D4C130A7A23E00839F39 /* LyricsController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = LyricsController.m; path = Controllers/LyricsController.m; sourceTree = "<group>"; };
 		E1200A9F1CF2A4CC000D3215 /* LabelHoverShowField.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = LabelHoverShowField.h; path = Views/LabelHoverShowField.h; sourceTree = "<group>"; };
 		E1200AA01CF2A4CC000D3215 /* LabelHoverShowField.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = LabelHoverShowField.m; path = Views/LabelHoverShowField.m; sourceTree = "<group>"; };
 		E1200AA21CF2B015000D3215 /* LabelHoverShowFieldCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = LabelHoverShowFieldCell.h; path = Views/LabelHoverShowFieldCell.h; sourceTree = "<group>"; };
@@ -215,6 +220,7 @@
 				C0D3A0012F00000000000001 /* UserNotifications.framework in Frameworks */,
 				441C9F131CC81A82000A0302 /* Carbon.framework in Frameworks */,
 				441C9F0D1CC80635000A0302 /* AudioToolbox.framework in Frameworks */,
+				C553A23030C346C3004118FB /* UniformTypeIdentifiers.framework in Frameworks */,
 				E195ABA917D4636B00FE518C /* Quartz.framework in Frameworks */,
 				971CC3A11585DBD7004D75BA /* SystemConfiguration.framework in Frameworks */,
 				FA228ECB137045F40070141A /* Security.framework in Frameworks */,
@@ -263,6 +269,7 @@
 				E195ABA817D4636B00FE518C /* Quartz.framework */,
 				FA228ECA137045F40070141A /* Security.framework */,
 				971CC3A01585DBD7004D75BA /* SystemConfiguration.framework */,
+				C553A22F30C346C3004118FB /* UniformTypeIdentifiers.framework */,
 			);
 			name = "Linked Frameworks";
 			sourceTree = "<group>";
@@ -411,6 +418,8 @@
 				FA2A3F76132BF97E0089AECC /* StationsController.m */,
 				FACFACD415673690008A2140 /* StationController.h */,
 				FACFACD515673690008A2140 /* StationController.m */,
+				C595D4C030A7A09A00839F39 /* LyricsController.h */,
+				C595D4C130A7A23E00839F39 /* LyricsController.m */,
 			);
 			name = Controllers;
 			sourceTree = "<group>";
@@ -622,6 +631,7 @@
 				FA6E801E1438E50C00D01FB5 /* Notifier.m in Sources */,
 				441C9F161CC86A74000A0302 /* AudioStreamer.m in Sources */,
 				E14709D91E2AEEE400758888 /* NSDrawerWindow-HermesFirstResponderWorkaround.m in Sources */,
+				C595D4C230A7A23E00839F39 /* LyricsController.m in Sources */,
 				E1301AFB1D828FC100FF557D /* HermesVolumeSliderCell.m in Sources */,
 				FA229D6814429F69008AB9FE /* HistoryController.m in Sources */,
 				FA04AE96144365D900819310 /* HistoryItem.m in Sources */,

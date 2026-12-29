@@ -17,9 +17,11 @@
   [lyricsPanel makeKeyAndOrderFront:nil];
 }
 
-- (void)populateLyrics:(NSString *)lyricsText song:(Song *)song {
+- (void)populateLyricsPanel:(Song *)song {
   self.song = song;
-  [lyrics setString:lyricsText];
+  if (song.lyrics)
+    [lyrics setString:song.lyrics];
+  
   [lyrics setAlignment:NSTextAlignmentCenter];
 
   NSString *panelTitle = @"Title";
@@ -93,6 +95,10 @@
   // create a temporary file URL
   NSString *tempDir = NSTemporaryDirectory();
   NSString *fileName = [NSString stringWithFormat:@"%@ by %@.txt", self.song.title, self.song.artist];
+
+  // Be mindful of bad characters in filenames.
+  NSCharacterSet *illegalChars = [NSCharacterSet characterSetWithCharactersInString:@"/:"];
+  fileName = [[fileName componentsSeparatedByCharactersInSet:illegalChars] componentsJoinedByString:@" "];
   NSString *filePath = [tempDir stringByAppendingPathComponent:fileName];
   NSURL *fileURL = [NSURL fileURLWithPath:filePath];
 

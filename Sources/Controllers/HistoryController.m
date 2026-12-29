@@ -113,7 +113,11 @@ static const CGFloat PANEL_BORDER_WIDTH = 3.0;
   if (selection == NSNotFound) {
     return nil;
   }
-  return songs[selection];
+  
+  Song* song = songs[selection];
+  // Update Lyrics panel to dsiplay selected song's lyrics. 
+  [HMSAppDelegate populateLyricsForSong:song];
+  return song;
 }
 
 - (Pandora*) pandora {

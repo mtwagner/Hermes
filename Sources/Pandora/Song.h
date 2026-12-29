@@ -6,6 +6,7 @@
 @property(nonatomic, retain) NSString *title;
 @property(nonatomic, retain) NSString *album;
 @property(nonatomic, retain) NSString *art;
+@property(nonatomic, retain) NSString *lyrics;
 @property(nonatomic, retain) NSString *stationId;
 @property(nonatomic, retain) NSNumber *nrating;
 @property(nonatomic, retain) NSString *albumUrl;

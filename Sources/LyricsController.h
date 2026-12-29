@@ -13,7 +13,7 @@
 @property Song *song;
 @property (weak) IBOutlet NSSharingServicePickerToolbarItem *shareToolbarItem;
 
-- (void) populateLyrics: (NSString*) lyricsText song:(Song*) song;
+- (void) populateLyricsPanel:(Song*) song;
 - (void) showLyricsPanel;
 - (IBAction) saveLyrics:(id)sender;
 

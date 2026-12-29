@@ -957,46 +957,12 @@
 
 #pragma mark - Lyrics
 - (void)showLyricsForSong:(Song *)song{
-  [self populateLyricsForSong:song];
+  [self->lyrics populateLyricsPanel:song];
   [lyrics showLyricsPanel];
 }
 
 - (void)populateLyricsForSong:(Song *) song{
-  NSString *surl =
-    [NSString
-      stringWithFormat:@"https://lrclib.net/api/get?artist_name=%@&track_name=%@",
-      [[song artist] urlEncoded], [[song title] urlEncoded]];
-  NSURL *url = [NSURL URLWithString:surl];
-  NSURLRequest *req = [NSURLRequest requestWithURL:url];
-  NSLogd(@"Fetch: %@", surl);
-  URLConnection *conn = [URLConnection connectionForRequest:req
-                                          completionHandler:^(NSData *d, NSError *err) {
-    if (err == nil) {
-      NSDictionary *object = [NSJSONSerialization JSONObjectWithData:d options:0 error:&err];
-      if (err == nil && object != nil) {
-        // Not found or Busy.
-        if ([object[@"statusCode"] intValue] == 404 || [object[@"statusCode"] intValue] == 503){
-          [self->lyrics populateLyrics:@"No Lyrics Found" song:song];
-          return;
-        }
-        
-        // Get Lyrics from returned JSON object. Can be null in JSON.
-        NSString *plainLyrics = object[@"plainLyrics"] == [NSNull null] ? @"No Lyrics" : object[@"plainLyrics"];
-
-        // Open Textview
-        [self->lyrics populateLyrics:plainLyrics song:song];
-        return;
-      }
-    }
-
-    NSAlert *alert = [NSAlert alertWithError:err];
-    alert.messageText = @"Couldn't open lyrics";
-    alert.informativeText = [err localizedDescription];
-    [alert beginSheetModalForWindow:[HMSAppDelegate window] completionHandler:nil];
-  }];
-    
-  [conn setHermesProxy];
-  [conn start];
+  [self->lyrics populateLyricsPanel:song];
 }
 
 @end

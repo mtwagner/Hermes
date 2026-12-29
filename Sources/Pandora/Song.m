@@ -3,7 +3,7 @@
 
 @implementation Song
 
-@synthesize artist, title, album, highUrl, stationId, nrating,
+@synthesize artist, title, album, lyrics, highUrl, stationId, nrating,
   albumUrl, artistUrl, titleUrl, art, token, medUrl, lowUrl, playDate;
 
 #pragma mark - NSObject
@@ -24,6 +24,7 @@
     [self setTitle:[coder decodeObjectForKey:@"title"]];
     [self setAlbum:[coder decodeObjectForKey:@"album"]];
     [self setArt:[coder decodeObjectForKey:@"art"]];
+    [self setLyrics:[coder decodeObjectForKey:@"lyrics"]];
     [self setHighUrl:[coder decodeObjectForKey:@"highUrl"]];
     [self setMedUrl:[coder decodeObjectForKey:@"medUrl"]];
     [self setLowUrl:[coder decodeObjectForKey:@"lowUrl"]];
@@ -53,6 +54,7 @@
   [info setValue:title forKey:@"title"];
   [info setValue:album forKey:@"album"];
   [info setValue:art forKey:@"art"];
+  [info setValue:lyrics forKey:@"lyrics"];
   [info setValue:lowUrl forKey:@"lowUrl"];
   [info setValue:medUrl forKey:@"medUrl"];
   [info setValue:highUrl forKey:@"highUrl"];

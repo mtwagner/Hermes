@@ -53,11 +53,19 @@ static const CGFloat PANEL_BORDER_WIDTH = 3.0;
     if (err) return;
     assert(data != nil);
 
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
     // Keep reading existing history files until Song adopts NSSecureCoding.
-    NSArray *s = [NSKeyedUnarchiver unarchiveObjectWithData:data];
-#pragma clang diagnostic pop
+    NSError *error = nil;
+    NSSet *allowedClasses = [NSSet setWithArray:@[
+        [NSArray class],
+        [Song class] // Replace with your actual model class name(s)
+    ]];
+    NSArray *s = [NSKeyedUnarchiver unarchivedObjectOfClasses:allowedClasses
+                                                     fromData:data
+                                                        error:&error];
+    if (!s) {
+        NSLog(@"Failed to unarchive songs: %@", error.localizedDescription);
+    }
+    
     for (Song *song in s) {
       if ([self->songs indexOfObject:song] == NSNotFound)
         [self->controller addObject:song];
@@ -100,11 +108,16 @@ static const CGFloat PANEL_BORDER_WIDTH = 3.0;
     return NO;
   }
 
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+  NSError *error = nil;
   // Preserve compatibility with existing history files for now.
-  BOOL saved = [NSKeyedArchiver archiveRootObject:songs toFile:path];
-#pragma clang diagnostic pop
+  NSData *data = [NSKeyedArchiver archivedDataWithRootObject:songs
+                                     requiringSecureCoding:NO
+                                                     error:&error];
+
+  BOOL saved = NO;
+  if (data) {
+      saved = [data writeToFile:path options:NSDataWritingAtomic error:&error];
+  }  
   return saved;
 }
 

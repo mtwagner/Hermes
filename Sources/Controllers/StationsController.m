@@ -205,14 +205,19 @@ static const CGFloat PANEL_BORDER_WIDTH = 3.0;
     if (saved_state != nil) {
       reader = [FileReader readerForFile:saved_state
                        completionHandler:^(NSData *data, NSError *err) {
-        if (err == nil) {
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-          Station *s = [NSKeyedUnarchiver unarchiveObjectWithFile:saved_state];
-#pragma clang diagnostic pop
-          if ([last isEqual:s]) {
-            last = s;
-            [last setRadio:[self pandora]];
+        if (err == nil && data != nil) {
+          NSError *unarchiveError = nil;
+          NSKeyedUnarchiver *unarchiver =
+            [[NSKeyedUnarchiver alloc] initForReadingFromData:data error:&unarchiveError];
+          if (unarchiver != nil) {
+            unarchiver.requiresSecureCoding = NO;
+            Station *s = [unarchiver decodeObjectForKey:NSKeyedArchiveRootObjectKey];
+            [unarchiver finishDecoding];
+
+            if ([last isEqual:s]) {
+              last = s;
+              [last setRadio:[self pandora]];
+            }
           }
         }
         [self selectStation: last];

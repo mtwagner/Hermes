@@ -269,11 +269,15 @@ BOOL playOnStart = YES;
     return NO;
   }
 
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
   // Preserve compatibility until Station adopts NSSecureCoding.
-  BOOL saved = [NSKeyedArchiver archiveRootObject:[self playing] toFile:path];
-#pragma clang diagnostic pop
+  NSError *error = nil;
+  NSData *data = [NSKeyedArchiver archivedDataWithRootObject:[self playing]
+                                     requiringSecureCoding:NO
+                                                     error:&error];
+  BOOL saved = NO;
+  if (data) {
+      saved = [data writeToFile:path options:NSDataWritingAtomic error:&error];
+  }
   return saved;
 }
 

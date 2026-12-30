@@ -355,6 +355,12 @@
   return [folder stringByAppendingPathComponent: file];
 }
 
+- (NSString*) appVersion {
+  NSDictionary *infoDict = [[NSBundle mainBundle] infoDictionary];
+  NSString *shortVersion = [infoDict objectForKey:@"CFBundleShortVersionString"];
+  return shortVersion;
+}
+
 #pragma mark - Actions
 
 - (IBAction) updateAlwaysOnTop:(id)sender {

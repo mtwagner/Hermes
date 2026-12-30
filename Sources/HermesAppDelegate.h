@@ -72,6 +72,7 @@
 - (void) setCurrentView: (NSView*) view;
 - (void) showLoader;
 - (NSString*) stateDirectory: (NSString*) file;
+- (NSString*) appVersion;
 
 - (NSString*) getSavedUsername;
 - (NSString*) getSavedPassword;

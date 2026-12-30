@@ -323,51 +323,37 @@ MgA3AEkATABRAFMAXQBjAGwAcwB4AIAAlQCXAJkAmwCdAKcArACxALwAvwDBAMMAxQDKANUA3gDmAOkA
             </view>
             <toolbar key="toolbar" implicitIdentifier="523691DA-3184-4F47-A885-9465F8ED1820" showsBaselineSeparator="NO" prefersToBeShown="NO" displayMode="iconOnly" sizeMode="regular" id="768">
                 <allowedToolbarItems>
-                    <toolbarItem implicitItemIdentifier="93E09D6C-9E59-4A3C-A062-D1300904AE9D" label="Play" paletteLabel="Play/Pause" toolTip="Play/Pause the Current Song" tag="-1" image="NSTouchBarPlayPauseTemplate" id="776">
-                        <size key="minSize" width="22" height="22"/>
-                        <size key="maxSize" width="22" height="22"/>
+                    <toolbarItem implicitItemIdentifier="93E09D6C-9E59-4A3C-A062-D1300904AE9D" label="Play" paletteLabel="Play/Pause" toolTip="Play/Pause the Current Song" tag="-1" image="NSTouchBarPlayPauseTemplate" sizingBehavior="auto" id="776">
                         <connections>
                             <action selector="playpause:" target="835" id="854"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="C1F73AAE-CA9B-4AE4-84F0-6FD469CA5403" label="Next Song" paletteLabel="Next Song" toolTip="Skip  Current Song" tag="-1" image="NSTouchBarSkipAheadTemplate" id="777">
-                        <size key="minSize" width="22" height="22"/>
-                        <size key="maxSize" width="22" height="22"/>
+                    <toolbarItem implicitItemIdentifier="C1F73AAE-CA9B-4AE4-84F0-6FD469CA5403" label="Next Song" paletteLabel="Next Song" toolTip="Skip  Current Song" tag="-1" image="NSTouchBarSkipAheadTemplate" sizingBehavior="auto" id="777">
                         <connections>
                             <action selector="next:" target="835" id="853"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="63378708-9425-4BEA-BDC4-0A119EA2829F" label="History" paletteLabel="History/Stations" toolTip="Show Song History" tag="-1" image="clock.fill" catalog="system" id="1328">
-                        <size key="minSize" width="22" height="22"/>
-                        <size key="maxSize" width="22" height="22"/>
+                    <toolbarItem implicitItemIdentifier="63378708-9425-4BEA-BDC4-0A119EA2829F" label="History" paletteLabel="History/Stations" toolTip="Show Song History" tag="-1" image="clock.fill" catalog="system" sizingBehavior="auto" id="1328">
                         <connections>
                             <action selector="toggleDrawerContent:" target="494" id="2226"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="A449647C-5E3D-4B0A-A7A9-25D95931BEAA" explicitItemIdentifier="like" label="Like" paletteLabel="Like" toolTip="Like Current Song" tag="-1" image="hand.thumbsup.fill" catalog="system" selectable="YES" id="818">
-                        <size key="minSize" width="22" height="22"/>
-                        <size key="maxSize" width="22" height="22"/>
+                    <toolbarItem implicitItemIdentifier="A449647C-5E3D-4B0A-A7A9-25D95931BEAA" explicitItemIdentifier="like" label="Like" paletteLabel="Like" toolTip="Like Current Song" tag="-1" image="hand.thumbsup.fill" catalog="system" sizingBehavior="auto" selectable="YES" id="818">
                         <connections>
                             <action selector="like:" target="835" id="852"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="2C8D8643-12E0-4455-B548-CE63FB4051DD" label="Dislike" paletteLabel="Dislike" toolTip="Dislike Current Song" tag="-1" image="hand.thumbsdown.fill" catalog="system" id="819">
-                        <size key="minSize" width="22" height="22"/>
-                        <size key="maxSize" width="22" height="22"/>
+                    <toolbarItem implicitItemIdentifier="2C8D8643-12E0-4455-B548-CE63FB4051DD" label="Dislike" paletteLabel="Dislike" toolTip="Dislike Current Song" tag="-1" image="hand.thumbsdown.fill" catalog="system" sizingBehavior="auto" id="819">
                         <connections>
                             <action selector="dislike:" target="835" id="851"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="ACC84F8C-7985-4757-9D76-09A92CE90D5D" label="Tired" paletteLabel="Tired" toolTip="Don't Play Current Song for a Month" tag="-1" image="sleep" catalog="system" id="820">
-                        <size key="minSize" width="22" height="22"/>
-                        <size key="maxSize" width="22" height="22"/>
+                    <toolbarItem implicitItemIdentifier="ACC84F8C-7985-4757-9D76-09A92CE90D5D" label="Tired" paletteLabel="Tired" toolTip="Don't Play Current Song for a Month" tag="-1" image="sleep" catalog="system" sizingBehavior="auto" id="820">
                         <connections>
                             <action selector="tired:" target="835" id="850"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="CD46870C-8C8A-42AD-9A33-9391A0E8A63D" label="Lyrics" paletteLabel="Lyrics" tag="-1" image="text.viewfinder" catalog="system" bordered="YES" id="4iL-yc-hAV">
-                        <size key="minSize" width="33" height="24"/>
-                        <size key="maxSize" width="33" height="24"/>
+                    <toolbarItem implicitItemIdentifier="CD46870C-8C8A-42AD-9A33-9391A0E8A63D" label="Lyrics" paletteLabel="Lyrics" tag="-1" image="text.viewfinder" catalog="system" bordered="YES" sizingBehavior="auto" id="4iL-yc-hAV">
                         <connections>
                             <action selector="lyrics:" target="835" id="Gjh-cq-xXI"/>
                         </connections>
@@ -720,23 +706,17 @@ Gw
             </view>
             <toolbar key="toolbar" implicitIdentifier="BBFE9B90-E385-4C93-B760-9797FA2CE460" autosavesConfiguration="NO" showsBaselineSeparator="NO" displayMode="iconAndLabel" sizeMode="regular" id="1535">
                 <allowedToolbarItems>
-                    <toolbarItem implicitItemIdentifier="8DA56A69-84EC-4744-ADD5-4591390ABFFD" explicitItemIdentifier="general" label="General" paletteLabel="General" toolTip="General Settings" tag="-1" image="gear" catalog="system" selectable="YES" id="1543">
-                        <size key="minSize" width="22" height="22"/>
-                        <size key="maxSize" width="22" height="22"/>
+                    <toolbarItem implicitItemIdentifier="8DA56A69-84EC-4744-ADD5-4591390ABFFD" explicitItemIdentifier="general" label="General" paletteLabel="General" toolTip="General Settings" tag="-1" image="gear" catalog="system" sizingBehavior="auto" selectable="YES" id="1543">
                         <connections>
                             <action selector="showGeneral:" target="1114" id="1613"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="B74C6DCB-FB79-41D0-BFDA-03352C376D63" explicitItemIdentifier="playback" label="Playback" paletteLabel="Playback" toolTip="Playback Settings" tag="-1" image="play.square" catalog="system" selectable="YES" id="1609">
-                        <size key="minSize" width="22" height="22"/>
-                        <size key="maxSize" width="22" height="22"/>
+                    <toolbarItem implicitItemIdentifier="B74C6DCB-FB79-41D0-BFDA-03352C376D63" explicitItemIdentifier="playback" label="Playback" paletteLabel="Playback" toolTip="Playback Settings" tag="-1" image="play.square" catalog="system" sizingBehavior="auto" selectable="YES" id="1609">
                         <connections>
                             <action selector="showPlayback:" target="1114" id="1614"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="9EAA8F72-691E-4EA2-BD77-0CB194B01159" explicitItemIdentifier="network" label="Network" paletteLabel="Network" toolTip="Network Settings" tag="-1" image="network" catalog="system" selectable="YES" id="1886">
-                        <size key="minSize" width="22" height="22"/>
-                        <size key="maxSize" width="22" height="22"/>
+                    <toolbarItem implicitItemIdentifier="9EAA8F72-691E-4EA2-BD77-0CB194B01159" explicitItemIdentifier="network" label="Network" paletteLabel="Network" toolTip="Network Settings" tag="-1" image="network" catalog="system" sizingBehavior="auto" selectable="YES" id="1886">
                         <connections>
                             <action selector="showNetwork:" target="1114" id="2052"/>
                         </connections>
@@ -2380,17 +2360,12 @@ DQ
             </view>
             <toolbar key="toolbar" implicitIdentifier="DBCA9B03-528E-4490-B1FC-7E728202456B" autosavesConfiguration="NO" showsBaselineSeparator="NO" displayMode="iconAndLabel" sizeMode="regular" id="8Oa-3G-Z5U">
                 <allowedToolbarItems>
-                    <toolbarItem implicitItemIdentifier="BB03FAC0-3F9B-4169-8975-58C440899BD8" label="Save Lyrics" paletteLabel="Save Lyrics" tag="-1" image="arrow.down.document" catalog="system" bordered="YES" id="0OI-QR-Ek0">
-                        <size key="minSize" width="30" height="24"/>
-                        <size key="maxSize" width="30" height="24"/>
+                    <toolbarItem implicitItemIdentifier="BB03FAC0-3F9B-4169-8975-58C440899BD8" label="Save Lyrics" paletteLabel="Save Lyrics" tag="-1" image="arrow.down.document" catalog="system" bordered="YES" sizingBehavior="auto" id="0OI-QR-Ek0">
                         <connections>
                             <action selector="saveLyrics:" target="Cli-Sx-gDr" id="REi-h2-kvj"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="3D80C44A-FE9E-48CE-A863-F92C144F0CE6" label="Share Lyrics" paletteLabel="Share Lyrics" tag="-1" image="square.and.arrow.up" catalog="system" bordered="YES" id="FUu-mo-czA" customClass="NSSharingServicePickerToolbarItem">
-                        <size key="minSize" width="31" height="24"/>
-                        <size key="maxSize" width="31" height="24"/>
-                    </toolbarItem>
+                    <toolbarItem implicitItemIdentifier="3D80C44A-FE9E-48CE-A863-F92C144F0CE6" label="Share Lyrics" paletteLabel="Share Lyrics" tag="-1" image="square.and.arrow.up" catalog="system" bordered="YES" sizingBehavior="auto" id="FUu-mo-czA" customClass="NSSharingServicePickerToolbarItem"/>
                     <toolbarItem implicitItemIdentifier="NSToolbarSpaceItem" id="eQj-eC-jhR"/>
                     <toolbarItem implicitItemIdentifier="NSToolbarFlexibleSpaceItem" id="a86-vW-s0a"/>
                 </allowedToolbarItems>

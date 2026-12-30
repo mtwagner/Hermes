@@ -477,11 +477,7 @@ static NSString *hierrs[] = {[0] = @"Read only mode",
     return;
   }
   
-  NSDictionary *infoDict = [[NSBundle mainBundle] infoDictionary];
-  NSString *shortVersion = [infoDict objectForKey:@"CFBundleShortVersionString"];
-  NSString *repoUrl = @"https://github.com/mtwagner/Hermes";
-  NSString *userAgent = [NSString stringWithFormat:@"Hermes/%@ (%@)", shortVersion, repoUrl];
-
+  NSString *userAgent = [NSString stringWithFormat:@"Hermes/%@ (%@)", [HMSAppDelegate appVersion], @"https://github.com/mtwagner/Hermes"];
   NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
   [request setValue:userAgent forHTTPHeaderField:@"User-Agent"];
   NSLogd(@"Fetch: %@ userAgent:[%@]", url.absoluteString, userAgent);

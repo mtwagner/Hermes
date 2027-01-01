@@ -1,15 +1,18 @@
 #import "FileReader.h"
 #import "Pandora/Station.h"
-#import "PlaybackController.h"
 #import "PreferencesController.h"
 #import "StationController.h"
 #import "StationsController.h"
 #import "Notifications.h"
+#import "Views/HermesMainWindow.h"
+#import "PlaybackController.h"
 
 #define SORT_NAME 0
 #define SORT_DATE 1
 
-static const CGFloat PANEL_BORDER_WIDTH = 3.0;
+@interface StationsController ()
+@property (nonatomic) BOOL panelLayoutUpdatePending;
+@end
 
 @implementation StationsController
 
@@ -60,13 +63,44 @@ static const CGFloat PANEL_BORDER_WIDTH = 3.0;
 - (void) awakeFromNib {
   [super awakeFromNib];
   stations.styleMask = NSWindowStyleMaskBorderless;
+  // Match the main window's minimum width for both side panels.
+  stations.contentMinSize = NSMakeSize(HERMES_MAIN_WINDOW_INITIAL_WIDTH, 0.0);
   stations.movableByWindowBackground = NO;
   stations.hasShadow = YES;
+  // Keep the panel in the same Space as the fullscreen main window.
+  stations.collectionBehavior |= NSWindowCollectionBehaviorFullScreenAuxiliary;
   stations.contentView.wantsLayer = YES;
-  stations.contentView.layer.borderWidth = PANEL_BORDER_WIDTH;
+  stations.contentView.layer.borderWidth = HERMES_PANEL_BORDER_WIDTH;
   stations.contentView.layer.borderColor = NSColor.separatorColor.CGColor;
   stations.contentView.layer.cornerRadius = 0.0;
   stations.delegate = self;
+  [[NSNotificationCenter defaultCenter] addObserver:self
+                                           selector:@selector(mainWindowDidResize:)
+                                               name:NSWindowDidResizeNotification
+                                             object:[HMSAppDelegate window]];
+}
+
+/* Keep the visible Stations panel aligned after the main window finishes resizing. */
+- (void)mainWindowDidResize:(NSNotification *)notification {
+  // Coalesce resize bursts into one panel position update.
+  if (self.panelLayoutUpdatePending) return;
+  self.panelLayoutUpdatePending = YES;
+
+  // Wait until AppKit finishes laying out the main window, then keep this panel aligned.
+  dispatch_async(dispatch_get_main_queue(), ^{
+    dispatch_async(dispatch_get_main_queue(), ^{
+      self.panelLayoutUpdatePending = NO;
+      if (self->stations.isVisible) [self positionStationsPanelRelativeToMainWindow];
+    });
+  });
+}
+
+/* Calculate the Stations panel's windowed or fullscreen frame and apply it. */
+- (void)positionStationsPanelRelativeToMainWindow {
+  // Use the shared layout calculation for both windowed and fullscreen placement.
+  NSWindow *mainWindow = [HMSAppDelegate window];
+  NSRect panelFrame = HermesPanelFrameForMainWindow(mainWindow, stations.frame.size, NO);
+  [stations setFrame:panelFrame display:YES];
 }
 
 - (BOOL)validateMenuItem:(NSMenuItem *)menuItem {
@@ -104,35 +138,32 @@ static const CGFloat PANEL_BORDER_WIDTH = 3.0;
 }
 
 - (void) showDrawer {
+  NSWindow *mainWindow = [HMSAppDelegate window];
+  BOOL isFullScreen = (mainWindow.styleMask & NSWindowStyleMaskFullScreen) != 0;
+  stations.contentMinSize = NSMakeSize(
+      isFullScreen ? 0.0 : HERMES_MAIN_WINDOW_INITIAL_WIDTH, 0.0);
+
   NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-  NSInteger savedWidth = [defaults integerForKey:HIST_DRAWER_WIDTH];
-  if (savedWidth > 0) {
+  NSInteger savedWidth = [defaults integerForKey:DRAWER_WIDTH];
+  if (!isFullScreen && savedWidth > 0) {
     NSSize contentSize = stations.contentView.frame.size;
     contentSize.width = savedWidth;
     [stations setContentSize:contentSize];
   }
 
-  NSWindow *mainWindow = [HMSAppDelegate window];
-  NSRect mainFrame = mainWindow.frame;
-  NSRect panelFrame = stations.frame;
-  panelFrame.size.height = NSHeight(mainFrame) * 0.8;
-  [stations setFrame:panelFrame display:YES];
-  panelFrame = stations.frame;
-  NSRect visibleFrame = (mainWindow.screen ?: NSScreen.mainScreen).visibleFrame;
-  CGFloat panelX = NSMaxX(mainFrame) - PANEL_BORDER_WIDTH;
-  if (panelX + NSWidth(panelFrame) > NSMaxX(visibleFrame)) {
-    panelX = NSMinX(mainFrame) - NSWidth(panelFrame) + PANEL_BORDER_WIDTH;
-  }
-  CGFloat panelY = NSMidY(mainFrame) - NSHeight(panelFrame) / 2.0;
-  panelY = MAX(NSMinY(visibleFrame),
-               MIN(panelY, NSMaxY(visibleFrame) - NSHeight(panelFrame)));
-  [stations setFrameOrigin:NSMakePoint(panelX, panelY)];
+  [self positionStationsPanelRelativeToMainWindow];
 
-  if (stations.parentWindow != mainWindow) {
+  // Put fullscreen panels above the main window; keep windowed panels below it.
+  stations.level = isFullScreen ? NSFloatingWindowLevel : NSNormalWindowLevel;
+  if (stations.parentWindow != mainWindow || isFullScreen) {
     [stations.parentWindow removeChildWindow:stations];
-    [mainWindow addChildWindow:stations ordered:NSWindowBelow];
+    [mainWindow addChildWindow:stations
+                       ordered:isFullScreen ? NSWindowAbove : NSWindowBelow];
   }
   [stations makeKeyAndOrderFront:nil];
+  if (isFullScreen) {
+    [stations orderWindow:NSWindowAbove relativeTo:mainWindow.windowNumber];
+  }
   [self focus];
 }
 
@@ -237,6 +268,8 @@ static const CGFloat PANEL_BORDER_WIDTH = 3.0;
 
 - (void)windowDidResize:(NSNotification *)notification {
   if (notification.object != stations) return;
+  // Do not replace the saved windowed width with the temporary fullscreen width.
+  if (([HMSAppDelegate window].styleMask & NSWindowStyleMaskFullScreen) != 0) return;
   NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
   [defaults setInteger:stations.contentView.frame.size.width forKey:DRAWER_WIDTH];
 }

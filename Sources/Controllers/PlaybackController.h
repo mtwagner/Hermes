@@ -26,6 +26,8 @@
   IBOutlet NSTextField *progressLabel;
   IBOutlet NSButton *art;
   IBOutlet NSSlider *playbackProgress;
+  IBOutlet NSImageView *minVolumeIcon;
+  IBOutlet NSImageView *maxVolumeIcon;
   IBOutlet NSProgressIndicator *artLoading;
 
   // Playback related items
@@ -38,11 +40,15 @@
   IBOutlet NSToolbar *toolbar;
 
   NSTimer *progressUpdateTimer;
+  CGFloat volumeSliderLeadingInset;
+  BOOL hasVolumeSliderLeadingInset;
   BOOL scrobbleSent;
   NSString *lastImgSrc;
   NSData *lastImg;
   BOOL appWasInactive;
 }
+
+- (NSRect)albumArtFrameOnScreen;
 
 @property (readonly) Station *playing;
 @property (readonly) NSData *lastImg;

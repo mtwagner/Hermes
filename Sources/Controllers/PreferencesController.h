@@ -14,7 +14,6 @@
 #define PLEASE_GROWL_PLAY          @"pleaseGrowlPlay"
 #define PLEASE_CLOSE_DRAWER        @"pleaseCloseDrawer"
 #define DRAWER_WIDTH               @"drawerWidth"
-#define HIST_DRAWER_WIDTH          @"histDrawerWidth"
 #define DESIRED_QUALITY            @"audioQuality"
 #define LAST_PREF_PANE             @"lastPrefPane"
 #define ENABLED_PROXY              @"enabledProxy"

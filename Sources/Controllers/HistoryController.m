@@ -11,10 +11,13 @@
 #import "PlaybackController.h"
 #import "PreferencesController.h"
 #import "Notifications.h"
+#import "Views/HermesMainWindow.h"
 
 #define HISTORY_LIMIT 20
 
-static const CGFloat PANEL_BORDER_WIDTH = 3.0;
+@interface HistoryController ()
+@property (nonatomic) BOOL panelLayoutUpdatePending;
+@end
 
 @implementation HistoryController
 
@@ -35,13 +38,44 @@ static const CGFloat PANEL_BORDER_WIDTH = 3.0;
 - (void) awakeFromNib {
   [super awakeFromNib];
   historyPanel.styleMask = NSWindowStyleMaskBorderless;
+  // Match the main window's minimum width for both side panels.
+  historyPanel.contentMinSize = NSMakeSize(HERMES_MAIN_WINDOW_INITIAL_WIDTH, 0.0);
   historyPanel.movableByWindowBackground = NO;
   historyPanel.hasShadow = YES;
+  // Keep the panel in the same Space as the fullscreen main window.
+  historyPanel.collectionBehavior |= NSWindowCollectionBehaviorFullScreenAuxiliary;
   historyPanel.contentView.wantsLayer = YES;
-  historyPanel.contentView.layer.borderWidth = PANEL_BORDER_WIDTH;
+  historyPanel.contentView.layer.borderWidth = HERMES_PANEL_BORDER_WIDTH;
   historyPanel.contentView.layer.borderColor = NSColor.separatorColor.CGColor;
   historyPanel.contentView.layer.cornerRadius = 0.0;
   historyPanel.delegate = self;
+  [[NSNotificationCenter defaultCenter] addObserver:self
+                                           selector:@selector(mainWindowDidResize:)
+                                               name:NSWindowDidResizeNotification
+                                             object:[HMSAppDelegate window]];
+}
+
+/* Keep the visible History panel aligned after the main window finishes resizing. */
+- (void)mainWindowDidResize:(NSNotification *)notification {
+  // Coalesce resize bursts into one panel position update.
+  if (self.panelLayoutUpdatePending) return;
+  self.panelLayoutUpdatePending = YES;
+
+  // Wait until AppKit finishes laying out the main window, then keep this panel aligned.
+  dispatch_async(dispatch_get_main_queue(), ^{
+    dispatch_async(dispatch_get_main_queue(), ^{
+      self.panelLayoutUpdatePending = NO;
+      if (self->historyPanel.isVisible) [self positionHistoryPanelRelativeToMainWindow];
+    });
+  });
+}
+
+/* Calculate the History panel's windowed or fullscreen frame and apply it. */
+- (void)positionHistoryPanelRelativeToMainWindow {
+  // Use the shared layout calculation for both windowed and fullscreen placement.
+  NSWindow *mainWindow = [HMSAppDelegate window];
+  NSRect panelFrame = HermesPanelFrameForMainWindow(mainWindow, historyPanel.frame.size, YES);
+  [historyPanel setFrame:panelFrame display:YES];
 }
 
 - (void) loadSavedSongs {
@@ -210,9 +244,11 @@ static const CGFloat PANEL_BORDER_WIDTH = 3.0;
 - (void)windowDidResize:(NSNotification *)notification {
   if (notification.object != historyPanel) return;
   [self updateCollectionItemWidth];
+  // Do not replace the saved windowed width with the temporary fullscreen width.
+  if (([HMSAppDelegate window].styleMask & NSWindowStyleMaskFullScreen) != 0) return;
   NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
   [defaults setInteger:historyPanel.contentView.frame.size.width
-                forKey:HIST_DRAWER_WIDTH];
+                forKey:DRAWER_WIDTH];
 }
 
 - (void)windowWillClose:(NSNotification *)notification {
@@ -221,36 +257,33 @@ static const CGFloat PANEL_BORDER_WIDTH = 3.0;
 }
 
 - (void) showDrawer {
+  NSWindow *mainWindow = [HMSAppDelegate window];
+  BOOL isFullScreen = (mainWindow.styleMask & NSWindowStyleMaskFullScreen) != 0;
+  historyPanel.contentMinSize = NSMakeSize(
+      isFullScreen ? 0.0 : HERMES_MAIN_WINDOW_INITIAL_WIDTH, 0.0);
+
   NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-  NSInteger savedWidth = [defaults integerForKey:HIST_DRAWER_WIDTH];
-  if (savedWidth > 0) {
+  NSInteger savedWidth = [defaults integerForKey:DRAWER_WIDTH];
+  if (!isFullScreen && savedWidth > 0) {
     NSSize contentSize = historyPanel.contentView.frame.size;
     contentSize.width = savedWidth;
     [historyPanel setContentSize:contentSize];
   }
   [self updateCollectionItemWidth];
 
-  NSWindow *mainWindow = [HMSAppDelegate window];
-  NSRect mainFrame = mainWindow.frame;
-  NSRect panelFrame = historyPanel.frame;
-  panelFrame.size.height = NSHeight(mainFrame) * 0.8;
-  [historyPanel setFrame:panelFrame display:YES];
-  panelFrame = historyPanel.frame;
-  NSRect visibleFrame = (mainWindow.screen ?: NSScreen.mainScreen).visibleFrame;
-  CGFloat panelX = NSMaxX(mainFrame) - PANEL_BORDER_WIDTH;
-  if (panelX + NSWidth(panelFrame) > NSMaxX(visibleFrame)) {
-    panelX = NSMinX(mainFrame) - NSWidth(panelFrame) + PANEL_BORDER_WIDTH;
-  }
-  CGFloat panelY = NSMidY(mainFrame) - NSHeight(panelFrame) / 2.0;
-  panelY = MAX(NSMinY(visibleFrame),
-               MIN(panelY, NSMaxY(visibleFrame) - NSHeight(panelFrame)));
-  [historyPanel setFrameOrigin:NSMakePoint(panelX, panelY)];
+  [self positionHistoryPanelRelativeToMainWindow];
 
-  if (historyPanel.parentWindow != mainWindow) {
+  // Put fullscreen panels above the main window; keep windowed panels below it.
+  historyPanel.level = isFullScreen ? NSFloatingWindowLevel : NSNormalWindowLevel;
+  if (historyPanel.parentWindow != mainWindow || isFullScreen) {
     [historyPanel.parentWindow removeChildWindow:historyPanel];
-    [mainWindow addChildWindow:historyPanel ordered:NSWindowBelow];
+    [mainWindow addChildWindow:historyPanel
+                       ordered:isFullScreen ? NSWindowAbove : NSWindowBelow];
   }
   [historyPanel makeKeyAndOrderFront:nil];
+  if (isFullScreen) {
+    [historyPanel orderWindow:NSWindowAbove relativeTo:mainWindow.windowNumber];
+  }
   [self focus];
 }
 

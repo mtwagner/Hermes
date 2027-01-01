@@ -18,6 +18,7 @@
 #import "StationsController.h"
 #import "Notifications.h"
 #import "URLConnection.h"
+#import "Views/HermesMainWindow.h"
 
 // strftime_l()
 #include <xlocale.h>
@@ -189,6 +190,20 @@
 }
 
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification {
+  // Clear temporary files left by a prior run, including after a crash.
+  NSString *sharedDirectory = [self stateDirectory:@"shared"];
+  if (sharedDirectory != nil) {
+    NSFileManager *fileManager = [NSFileManager defaultManager];
+    NSError *error = nil;
+    if ([fileManager fileExistsAtPath:sharedDirectory] &&
+        ![fileManager removeItemAtPath:sharedDirectory error:&error]) {
+      NSLog(@"Could not clear shared temporary files: %@", error.localizedDescription);
+    } else if (![fileManager createDirectoryAtPath:sharedDirectory
+                       withIntermediateDirectories:YES attributes:nil error:&error]) {
+      NSLog(@"Could not create shared temporary directory: %@", error.localizedDescription);
+    }
+  }
+
   NSUInteger flags = ([NSEvent modifierFlags] &
                       NSEventModifierFlagDeviceIndependentFlagsMask);
   BOOL isOptionPressed = (flags == NSEventModifierFlagOption);
@@ -196,6 +211,12 @@
   // Keep the controls in their own row. The automatic modern toolbar style
   // collapses every item into overflow in Hermes' narrow main window.
   window.toolbarStyle = NSWindowToolbarStyleExpanded;
+  // Track fullscreen entry and exit to show both panels and restore the toolbar toggle.
+  NSNotificationCenter *windowNotifications = [NSNotificationCenter defaultCenter];
+  [windowNotifications addObserver:self selector:@selector(mainWindowDidEnterFullScreen:)
+                               name:NSWindowDidEnterFullScreenNotification object:window];
+  [windowNotifications addObserver:self selector:@selector(mainWindowDidExitFullScreen:)
+                               name:NSWindowDidExitFullScreenNotification object:window];
   
   if (isOptionPressed && [self configureLogFile]) {
     _debugMode = YES;
@@ -254,8 +275,7 @@
     PROXY_AUDIO:                @"0",
     DESIRED_QUALITY:            @QUALITY_MED,
     OPEN_DRAWER:                @DRAWER_STATIONS,
-    HIST_DRAWER_WIDTH:          @240,
-    DRAWER_WIDTH:               @240,
+    DRAWER_WIDTH:               @(HERMES_MAIN_WINDOW_INITIAL_WIDTH),
     kMediaKeyUsingBundleIdentifiersDefaultsKey:
         [SPMediaKeyTap defaultMediaKeyUserBundleIdentifiers]
   };
@@ -398,9 +418,65 @@
 
 #pragma mark - Drawer management
 
+/* Remove the drawer toggle and remember where it was in the toolbar. */
+- (void)hideDrawerToggleForFullScreen {
+  // Save the toolbar position so the drawer toggle can return to it after fullscreen.
+  if (drawerToggleHiddenForFullScreen || drawerToggle == nil) return;
+  NSToolbar *toolbar = window.toolbar;
+  drawerToggleToolbarIndex = [toolbar.items indexOfObjectIdenticalTo:drawerToggle];
+  if (drawerToggleToolbarIndex != NSNotFound) {
+    [toolbar removeItemAtIndex:(NSUInteger)drawerToggleToolbarIndex];
+    drawerToggleHiddenForFullScreen = YES;
+  }
+}
+
+/* Reinsert the drawer toggle at its saved toolbar position. */
+- (void)restoreDrawerToggleAfterFullScreen {
+  // Reinsert the toggle at its saved position, accounting for a shorter toolbar.
+  if (!drawerToggleHiddenForFullScreen) return;
+  [window.toolbar insertItemWithItemIdentifier:drawerToggle.itemIdentifier
+                                        atIndex:MIN((NSUInteger)drawerToggleToolbarIndex,
+                                                    window.toolbar.items.count)];
+  drawerToggleHiddenForFullScreen = NO;
+}
+
+/* Show both panels and hide their toggle when the main window enters fullscreen. */
+- (void)mainWindowDidEnterFullScreen:(NSNotification *)notification {
+  // Fullscreen always shows both side panels, so the toggle is not needed there.
+  drawerStateBeforeFullScreen = [PREF_KEY_VALUE(OPEN_DRAWER) integerValue];
+  [self hideDrawerToggleForFullScreen];
+  [stations showDrawer];
+  [history showDrawer];
+}
+
+/* Restore the prior panel selection and toolbar item after fullscreen. */
+- (void)mainWindowDidExitFullScreen:(NSNotification *)notification {
+  // Restore the previous one-panel state and put the toggle back in the toolbar.
+  [history hideDrawer];
+  [stations hideDrawer];
+  PREF_KEY_SET_INT(OPEN_DRAWER, drawerStateBeforeFullScreen);
+  [self restoreDrawerToggleAfterFullScreen];
+  [self handleDrawer];
+}
+
+/* Build a fixed-size template symbol for the History or Stations toolbar toggle. */
+- (NSImage *)drawerToggleImageNamed:(NSString *)symbolName
+                     accessibility:(NSString *)description {
+  // Use a fixed-size template symbol so both toggle icons match in every appearance.
+  NSImageSymbolConfiguration *configuration =
+      [NSImageSymbolConfiguration configurationWithPointSize:16.0
+                                                      weight:NSFontWeightRegular];
+  NSImage *image = [NSImage imageWithSystemSymbolName:symbolName
+                                  accessibilityDescription:description];
+  image = [image imageWithSymbolConfiguration:configuration];
+  image.template = YES;
+  [image setSize:NSMakeSize(16.0, 16.0)];
+  return image;
+}
+
 - (void) historyShow {
   [history showDrawer];
-  NSImage *symbolImage = [NSImage imageWithSystemSymbolName:@"radio.fill" accessibilityDescription:@"Show Stations"];
+  NSImage *symbolImage = [self drawerToggleImageNamed:@"radio.fill" accessibility:@"Show Stations"];
   [drawerToggle setImage:symbolImage];
   [drawerToggle setToolTip: @"Show Stations"];
   drawerToggle.paletteLabel = drawerToggle.label = @"Stations";
@@ -408,7 +484,7 @@
 
 - (void) stationsShow {
   [stations showDrawer];
-  NSImage *symbolImage = [NSImage imageWithSystemSymbolName:@"clock.fill" accessibilityDescription:@"Show History"];
+  NSImage *symbolImage = [self drawerToggleImageNamed:@"clock.fill" accessibility:@"Show History"];
   [drawerToggle setImage:symbolImage];
   [drawerToggle setToolTip: @"Show History"];
   drawerToggle.paletteLabel = drawerToggle.label = @"History";

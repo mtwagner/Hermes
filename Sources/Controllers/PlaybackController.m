@@ -20,9 +20,17 @@
 #import "Notifications.h"
 
 BOOL playOnStart = YES;
+// Keep the art-to-label and art-to-progress spacing steady during resizing.
+static const CGFloat kPlaybackArtVerticalGap = 1.5;
+static const CGFloat kPlaybackArtHorizontalInset = 38.0;
+static const CGFloat kPlaybackVolumeIconGap = 3.0;
 
 @interface NSToolbarItem ()
 - (void)_setAllPossibleLabelsToFit:(NSArray *)toolbarItemLabels;
+@end
+
+@interface PlaybackController ()
+@property (nonatomic) BOOL albumArtLayoutUpdatePending;
 @end
 
 @implementation PlaybackController
@@ -42,7 +50,18 @@ BOOL playOnStart = YES;
 - (void) awakeFromNib {
   NSNotificationCenter *center = [NSNotificationCenter defaultCenter];
 
+  // Remember the slider's original offset from the album art.
+  if (volume && art) {
+    volumeSliderLeadingInset = NSMinX(volume.frame) - NSMinX(art.frame);
+    hasVolumeSliderLeadingInset = YES;
+  }
+
   NSWindow *window = [HMSAppDelegate window];
+  // Recalculate custom control frames whenever the main window changes size.
+  [center addObserver:self
+             selector:@selector(layoutAlbumArtForWindowResize:)
+                 name:NSWindowDidResizeNotification
+               object:window];
   [center addObserver:self
              selector:@selector(stopUpdatingProgress)
                  name:NSWindowWillCloseNotification
@@ -173,6 +192,79 @@ BOOL playOnStart = YES;
 #endif
 }
 
+/* Reposition the square album art and playback controls after a window resize. */
+- (void)layoutAlbumArtForWindowResize:(NSNotification *)notification {
+  // Keep only one deferred layout update while the window is being resized.
+  if (self.albumArtLayoutUpdatePending) return;
+  self.albumArtLayoutUpdatePending = YES;
+
+  // Recalculate the album art and playback controls after the window changes size.
+  dispatch_async(dispatch_get_main_queue(), ^{
+    self.albumArtLayoutUpdatePending = NO;
+    [self updateAlbumArtFrame];
+  });
+}
+
+/* Fit the album art and align the progress and volume controls to its edges. */
+- (void)updateAlbumArtFrame {
+  if (!playbackView || !art || !albumLabel || !playbackProgress ||
+      !progressLabel || !maxVolumeIcon) return;
+
+  // Leave the original side insets and the fixed gaps around the square art.
+  CGFloat availableWidth = MAX(0.0, NSWidth(playbackView.bounds) - kPlaybackArtHorizontalInset);
+  CGFloat regionBottom = NSMaxY(playbackProgress.frame);
+  CGFloat regionTop = NSMinY(albumLabel.frame);
+  CGFloat availableHeight = MAX(0.0, regionTop - regionBottom - 2.0 * kPlaybackArtVerticalGap);
+  CGFloat artSize = MIN(availableWidth, availableHeight);
+  // Keep the top gap fixed; when width limits the square, extra room stays below it.
+  NSRect artFrame = NSMakeRect((NSWidth(playbackView.bounds) - artSize) / 2.0,
+                               regionTop - kPlaybackArtVerticalGap - artSize,
+                               artSize, artSize);
+  [art setFrame:artFrame];
+
+  // Match the progress slider and runtime label to the album art width.
+  NSRect progressFrame = playbackProgress.frame;
+  progressFrame.origin.x = NSMinX(artFrame);
+  progressFrame.size.width = artSize;
+  [playbackProgress setFrame:progressFrame];
+
+  NSRect runtimeFrame = progressLabel.frame;
+  runtimeFrame.origin.x = NSMinX(artFrame);
+  runtimeFrame.size.width = artSize;
+  [progressLabel setFrame:runtimeFrame];
+
+  // Align the max icon and keep the slider between the two volume icons.
+  NSRect maxVolumeFrame = maxVolumeIcon.frame;
+  maxVolumeFrame.origin.x = NSMaxX(artFrame) - NSWidth(maxVolumeFrame);
+  [maxVolumeIcon setFrame:maxVolumeFrame];
+
+  if (volume) {
+    NSRect volumeFrame = volume.frame;
+    // Keep the volume slider's left inset tied to the album art, not the window edge.
+    if (hasVolumeSliderLeadingInset) {
+      volumeFrame.origin.x = NSMinX(artFrame) + volumeSliderLeadingInset;
+    }
+    volumeFrame.size.width = MAX(0.0, NSMinX(maxVolumeFrame) - volumeFrame.origin.x -
+                                 kPlaybackVolumeIconGap);
+    [volume setFrame:volumeFrame];
+
+    if (minVolumeIcon) {
+      // Keep the minimum-volume icon directly beside the slider as both move.
+      NSRect minVolumeFrame = minVolumeIcon.frame;
+      minVolumeFrame.origin.x = NSMinX(volumeFrame) - NSWidth(minVolumeFrame) -
+                                kPlaybackVolumeIconGap;
+      [minVolumeIcon setFrame:minVolumeFrame];
+    }
+  }
+}
+
+/* Return the album art button's current rectangle in screen coordinates. */
+- (NSRect)albumArtFrameOnScreen {
+  if (art == nil) return NSZeroRect;
+  NSRect frameInWindow = [art convertRect:art.bounds toView:nil];
+  return [[HMSAppDelegate window] convertRectToScreen:frameInWindow];
+}
+
 - (void) applicationDidResignActiveNotification{
   // See quickLookArt:
   appWasInactive = YES;
@@ -181,6 +273,10 @@ BOOL playOnStart = YES;
 
 - (void)showToolbar {
   toolbar.visible = YES;
+  if (@available(macOS 11.0, *)) {
+    // Keep the separator enabled when the toolbar becomes visible.
+    [HMSAppDelegate window].titlebarSeparatorStyle = NSTitlebarSeparatorStyleLine;
+  }
 }
 
 /* Don't run the timer when playback is paused, the window is hidden, etc. */
@@ -285,12 +381,18 @@ BOOL playOnStart = YES;
 - (void)playbackStateChanged: (NSNotification *)aNotification {
   if ([playing isPlaying]) {
     NSLogd(@"Stream playing: %@", playing.playingSong);
-    [playpause setImage:[NSImage imageNamed:@"NSTouchBarPauseTemplate"]];
+    // Template images follow the active toolbar appearance.
+    NSImage *pauseImage = [NSImage imageNamed:@"NSTouchBarPauseTemplate"];
+    pauseImage.template = YES;
+    [playpause setImage:pauseImage];
     [playpause setLabel:@"Pause"];
     [self startUpdatingProgress];
   } else if ([playing isPaused]) {
     NSLogd(@"Stream paused.");
-    [playpause setImage:[NSImage imageNamed:@"NSTouchBarPlayTemplate"]];
+    // Keep the play image in the same template style as the pause image.
+    NSImage *playImage = [NSImage imageNamed:@"NSTouchBarPlayTemplate"];
+    playImage.template = YES;
+    [playpause setImage:playImage];
     [playpause setLabel:@"Play"];
     [self stopUpdatingProgress];
   }
@@ -753,7 +855,10 @@ BOOL playOnStart = YES;
 #pragma mark QLPreviewItem
 
 - (NSURL *)previewItemURL {
-  NSURL *artFileURL = [NSURL fileURLWithPath:[NSTemporaryDirectory() stringByAppendingPathComponent:@"Hermes Album Art.tiff"]];
+  NSString *sharedDirectory = [HMSAppDelegate stateDirectory:@"shared"];
+  if (sharedDirectory == nil) return nil;
+  NSURL *artFileURL = [NSURL fileURLWithPath:
+      [sharedDirectory stringByAppendingPathComponent:@"Hermes Album Art.tiff"]];
   [self.artImage.TIFFRepresentation writeToURL:artFileURL atomically:YES];
 
   return artFileURL;

@@ -38,6 +38,9 @@
 
   IBOutlet NSWindow *newStationSheet;
   IBOutlet NSToolbarItem *drawerToggle;
+  NSInteger drawerToggleToolbarIndex;
+  NSInteger drawerStateBeforeFullScreen;
+  BOOL drawerToggleHiddenForFullScreen;
   IBOutlet NSMenu *statusBarMenu;
 
   /* Status bar menu */

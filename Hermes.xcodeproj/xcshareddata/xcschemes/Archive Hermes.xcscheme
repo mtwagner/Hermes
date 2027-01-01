@@ -42,6 +42,24 @@
       debugDocumentVersioning = "YES"
       debugServiceExtension = "internal"
       allowLocationSimulation = "YES">
+      <PreActions>
+         <ExecutionAction
+            ActionType = "Xcode.IDEStandardExecutionActionsCore.ExecutionActionType.ShellScriptAction">
+            <ActionContent
+               title = "Increment Build Number for Run"
+               scriptText = "set -e&#10;cd &quot;$SRCROOT&quot;&#10;xcrun agvtool next-version -all">
+               <EnvironmentBuildable>
+                  <BuildableReference
+                     BuildableIdentifier = "primary"
+                     BlueprintIdentifier = "44B251C418FE415900D73344"
+                     BuildableName = "Archive Hermes"
+                     BlueprintName = "Archive Hermes"
+                     ReferencedContainer = "container:Hermes.xcodeproj">
+                  </BuildableReference>
+               </EnvironmentBuildable>
+            </ActionContent>
+         </ExecutionAction>
+      </PreActions>
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
